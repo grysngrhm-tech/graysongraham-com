@@ -1,14 +1,18 @@
 :root {
   --navy: #223D72;
   --navy-ink: #1a2f58;
-  --pill: #e8ecf4;
-  --pill-edge: #d5dce8;
-  --text: #1a1a1a;
-  --muted: #5c6570;
-  --line: #e2e4e8;
-  --bg: #f7f6f3;
-  --paper: #fff;
-  --max: 46rem;
+  --navy-wash: rgba(34, 61, 114, 0.08);
+  --navy-edge: rgba(34, 61, 114, 0.14);
+  --navy-rail: rgba(34, 61, 114, 0.28);
+  --text: #1c1c1c;
+  --muted: #5a6270;
+  --line: rgba(34, 61, 114, 0.16);
+  --bg: #f3f1eb;
+  --paper: #fffcf8;
+  --shadow: 0 1px 1px rgba(34, 61, 114, 0.04), 0 8px 22px rgba(34, 61, 114, 0.06);
+  --max: 48rem;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, ui-serif, serif;
 }
 
 * { box-sizing: border-box; }
@@ -22,7 +26,7 @@ body {
   margin: 0;
   color: var(--text);
   background: var(--bg);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--sans);
   line-height: 1.55;
 }
 
@@ -39,37 +43,40 @@ a:focus-visible {
 .wrap {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 2.25rem 1.15rem 4rem;
+  padding: 2.75rem 1.25rem 4.5rem;
 }
 
 .mast {
   display: grid;
-  gap: 1.15rem;
-  margin-bottom: 2.35rem;
+  gap: 1.25rem;
+  margin-bottom: 0.35rem;
+  padding-bottom: 2.15rem;
+  border-bottom: 1px solid var(--line);
 }
 
 @media (min-width: 640px) {
   .mast {
-    grid-template-columns: 6.5rem 1fr;
-    align-items: start;
-    gap: 1.5rem;
+    grid-template-columns: 9rem 1fr;
+    align-items: center;
+    gap: 2rem;
   }
 }
 
 /* Photo covers the initial. If img/grayson.jpg is absent, the navy G circle remains. */
 .avatar {
-  width: 6.5rem;
-  height: 6.5rem;
+  width: 7.25rem;
+  height: 7.25rem;
   border-radius: 50%;
   background: var(--navy);
-  color: #f4f4f4;
+  color: #f4f1ea;
   display: grid;
   place-items: center;
   font-weight: 700;
-  font-size: 2.15rem;
+  font-size: 2.35rem;
   letter-spacing: -0.03em;
   overflow: hidden;
   flex-shrink: 0;
+  box-shadow: 0 0 0 1px var(--navy-edge), 0 10px 24px rgba(34, 61, 114, 0.12);
 }
 .avatar .initial,
 .avatar img {
@@ -83,99 +90,179 @@ a:focus-visible {
   z-index: 1;
 }
 
-h1 {
-  font-size: 1.85rem;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  margin: 0 0 0.6rem;
+@media (min-width: 640px) {
+  .avatar {
+    width: 9rem;
+    height: 9rem;
+    font-size: 2.85rem;
+  }
 }
 
-.lead { margin: 0; }
+h1 {
+  font-family: var(--serif);
+  font-size: 2.15rem;
+  font-weight: 400;
+  letter-spacing: -0.018em;
+  line-height: 1.12;
+  margin: 0 0 0.55rem;
+  color: var(--navy-ink);
+  font-synthesis: none;
+}
+
+.lead {
+  margin: 0;
+  max-width: 38rem;
+  color: #333a44;
+  line-height: 1.58;
+  text-wrap: pretty;
+}
 .lead a { font-weight: 550; }
 
 .meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 1rem;
-  margin: 1rem 0 0;
+  gap: 0.35rem 1.1rem;
+  margin: 1.05rem 0 0;
   padding: 0;
   list-style: none;
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 
 h2 {
-  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.72rem;
   font-weight: 650;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--navy);
-  margin: 2.15rem 0 0.75rem;
+  margin: 2.35rem 0 1.1rem;
+}
+h2::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--line);
 }
 
 .timeline {
   margin: 0;
-  padding: 0;
+  padding: 0 0 0 1.15rem;
   list-style: none;
   display: grid;
-  gap: 0.55rem;
+  gap: 1rem;
+  position: relative;
 }
 
-.card {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 0.85rem;
-  padding: 0.85rem 1rem;
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.55rem;
+  bottom: 0.45rem;
+  width: 1px;
+  background: linear-gradient(var(--navy-rail), rgba(34, 61, 114, 0.08));
+}
+
+.job {
+  position: relative;
   display: grid;
-  gap: 0.45rem 1.1rem;
+  gap: 0.45rem;
+}
+
+.job::before {
+  content: "";
+  position: absolute;
+  left: -1.07rem;
+  top: 0.68rem;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid var(--navy);
+  z-index: 1;
 }
 
 .when {
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 650;
-  letter-spacing: 0.02em;
-  color: var(--navy);
-  background: var(--pill);
-  border: 1px solid var(--pill-edge);
-  padding: 0.18rem 0.65rem;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: #f6f3ec;
+  background: var(--navy);
+  padding: 0.28rem 0.72rem;
   border-radius: 999px;
   white-space: nowrap;
-  line-height: 1.3;
+  line-height: 1.25;
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--navy-edge);
+  border-radius: 0.7rem;
+  box-shadow: var(--shadow);
+  padding: 1rem 1.15rem 1.05rem;
 }
 
 .what {
   display: block;
   font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
 }
 
 .role, .note {
   display: block;
   color: var(--muted);
   font-size: 0.95rem;
+  line-height: 1.5;
+  margin-top: 0.28rem;
 }
 
-.note { margin-top: 0.15rem; }
-
 @media (min-width: 720px) {
-  .card {
-    grid-template-columns: 10.75rem 1fr;
-    align-items: start;
-    padding: 0.95rem 1.1rem;
+  .timeline {
+    padding-left: 0;
+    gap: 1.15rem;
   }
-  .when { margin-top: 0.2rem; }
+  .timeline::before {
+    left: 9.55rem;
+    top: 0.85rem;
+    bottom: 0.65rem;
+  }
+  .job {
+    grid-template-columns: 8.55rem 1fr;
+    column-gap: 1.95rem;
+    align-items: start;
+  }
+  .job::before {
+    left: 9.16rem;
+    top: 1.18rem;
+  }
+  .when {
+    justify-self: end;
+    margin-top: 0.95rem;
+  }
+  .card {
+    padding: 1.05rem 1.25rem 1.1rem;
+  }
 }
 
 .earlier .what { font-weight: 550; }
 .earlier .note { font-size: 0.9rem; }
-.earlier .card { background: #fbfaf8; }
+.earlier .when {
+  color: var(--navy);
+  background: var(--navy-wash);
+  box-shadow: inset 0 0 0 1px var(--navy-edge);
+}
 
 footer {
-  margin-top: 3rem;
-  padding-top: 1.25rem;
+  margin-top: 3.25rem;
+  padding-top: 1.35rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.9rem;

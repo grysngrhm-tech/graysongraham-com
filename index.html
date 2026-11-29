@@ -102,6 +102,11 @@
 
   <div class="mobile-bar" role="banner">
     <a class="mobile-brand" href="#top">Grayson Graham</a>
+    <nav class="mobile-quick-nav" aria-label="Jump to section">
+      <a href="#projects">Projects</a>
+      <a href="#timeline">Roles</a>
+      <a href="#earlier">Earlier</a>
+    </nav>
     <div class="mobile-actions">
       <button type="button" class="icon-btn" data-open-palette aria-label="Open quick jump palette">
         <span class="mono">⌘K</span>
@@ -115,63 +120,70 @@
   <div class="spread" id="top">
     <header class="context">
       <div class="context-inner">
-        <div class="rail-top">
-          <div class="identity">
-            <div class="portrait">
-              <span class="initial" aria-hidden="true">G</span>
-              <img src="img/grayson.jpg" width="280" height="280" alt="Grayson Graham">
+        <div class="rail-primary">
+          <div class="rail-top">
+            <div class="identity">
+              <div class="portrait">
+                <span class="initial" aria-hidden="true">G</span>
+                <img src="img/grayson.jpg" width="280" height="280" alt="Grayson Graham">
+              </div>
+              <div class="byline">
+                <h1>Grayson Graham</h1>
+                <p class="place">Bend, Oregon · 44.06°N 121.31°W</p>
+              </div>
             </div>
-            <div class="byline">
-              <h1>Grayson Graham</h1>
-              <p class="place">Bend, Oregon · 44.06°N 121.31°W</p>
+
+            <div class="rail-controls">
+              <button type="button" class="cmd-trigger" data-open-palette aria-label="Search projects, roles, and links">
+                <span class="cmd-trigger-text">Jump to project or role…</span>
+                <kbd class="kbd">⌘K</kbd>
+              </button>
+              <button type="button" class="theme-toggle" data-toggle-theme aria-label="Switch between Paper and Blueprint theme">
+                <span class="theme-dot" aria-hidden="true"></span>
+                <span class="theme-label">Blueprint</span>
+              </button>
             </div>
           </div>
 
-          <div class="rail-controls">
-            <button type="button" class="cmd-trigger" data-open-palette aria-label="Search projects, roles, and links">
-              <span class="cmd-trigger-text">Jump to project or role…</span>
-              <kbd class="kbd">⌘K</kbd>
-            </button>
-            <button type="button" class="theme-toggle" data-toggle-theme aria-label="Switch between Paper and Blueprint theme">
-              <span class="theme-dot" aria-hidden="true"></span>
-              <span class="theme-label">Blueprint</span>
-            </button>
-          </div>
+          <p class="lead">I work in construction finance and master-plan development at <a href="https://tennantdevelopments.com/">Tennant Developments</a> (mortgage loan originator for TD2, <a href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/2273623">NMLS&nbsp;2273623</a>), chair the board of the <a href="https://www.nutritionaltherapy.com/about">Nutritional Therapy Association</a>, and serve as president of the <a href="https://coba.org/about-us">Central Oregon Builders Association</a>.</p>
         </div>
 
-        <p class="lead">I work in construction finance and master-plan development at <a href="https://tennantdevelopments.com/">Tennant Developments</a> (mortgage loan originator for TD2, <a href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/2273623">NMLS&nbsp;2273623</a>), chair the board of the <a href="https://www.nutritionaltherapy.com/about">Nutritional Therapy Association</a>, and serve as president of the <a href="https://coba.org/about-us">Central Oregon Builders Association</a>.</p>
+        <div class="rail-secondary">
+          <section class="craft" aria-labelledby="craft-heading">
+            <h2 id="craft-heading">How I build</h2>
+            <p>I build the software my real estate and board work actually run on. At Tennant that means TD3 for construction lending and 3D Plan Set for turning blueprint PDFs into navigable 3D models. For the Nutritional Therapy Association, I built NTAI, a cited study and staff assistant grounded in the school’s curriculum.</p>
+            <p>Outside day-to-day operations, I ship focused web tools when a dataset or story deserves a cleaner home: wildfire-hardening evidence, local Bend civic history, and our family genealogy.</p>
+          </section>
 
-        <section class="craft" aria-labelledby="craft-heading">
-          <h2 id="craft-heading">How I build</h2>
-          <p>I build the software my real estate and board work actually run on. At Tennant that means TD3 for construction lending and 3D Plan Set for turning blueprint PDFs into navigable 3D models. For the Nutritional Therapy Association, I built NTAI, a cited study and staff assistant grounded in the school’s curriculum.</p>
-          <p>Outside day-to-day operations, I ship focused web tools when a dataset or story deserves a cleaner home: wildfire-hardening evidence, local Bend civic history, and our family genealogy.</p>
-        </section>
+          <nav class="rail-nav" aria-label="Page sections">
+            <a href="#projects" data-nav="projects"><span class="nav-idx">01</span> Projects <span class="nav-count">6</span></a>
+            <a href="#timeline" data-nav="timeline"><span class="nav-idx">02</span> Current Roles <span class="nav-count">9</span></a>
+            <a href="#earlier" data-nav="earlier"><span class="nav-idx">03</span> Earlier <span class="nav-count">7</span></a>
+          </nav>
 
-        <nav class="rail-nav" aria-label="Page sections">
-          <a href="#projects" data-nav="projects"><span class="nav-idx">01</span> Projects <span class="nav-count">6</span></a>
-          <a href="#timeline" data-nav="timeline"><span class="nav-idx">02</span> Current Roles <span class="nav-count">9</span></a>
-          <a href="#earlier" data-nav="earlier"><span class="nav-idx">03</span> Earlier <span class="nav-count">7</span></a>
-        </nav>
-
-        <ul class="meta">
-          <li><a rel="me" href="https://x.com/GRYSNGRHM">@GRYSNGRHM</a></li>
-          <li><a rel="me" href="https://www.linkedin.com/in/graysongraham">LinkedIn</a></li>
-          <li><a rel="me" href="https://github.com/grysngrhm-tech">GitHub</a></li>
-          <li>
-            <button type="button" class="copy-chip" data-copy="2273623" title="Copy NMLS ID">
-              NMLS 2273623
-            </button>
-          </li>
-        </ul>
+          <ul class="meta">
+            <li><a rel="me" href="https://x.com/GRYSNGRHM">@GRYSNGRHM</a></li>
+            <li><a rel="me" href="https://www.linkedin.com/in/graysongraham">LinkedIn</a></li>
+            <li><a rel="me" href="https://github.com/grysngrhm-tech">GitHub</a></li>
+            <li>
+              <button type="button" class="copy-chip" data-copy="2273623" title="Copy NMLS ID">
+                NMLS 2273623
+              </button>
+            </li>
+          </ul>
+        </div>
       </div>
     </header>
 
     <main class="record">
       <div class="record-inner">
-        <!-- 01 / PROJECTS -->
+        <!-- 01 / PROJECTS SHOWCASE -->
         <section id="projects" class="record-section" aria-labelledby="projects-heading">
           <div class="section-bar">
-            <h2 id="projects-heading"><span class="sec-idx">01</span> Selected Software &amp; Web Projects</h2>
+            <div class="section-title-wrap">
+              <h2 id="projects-heading"><span class="sec-idx">01</span> Software &amp; Web Showcase</h2>
+              <span class="section-sub">Select any project to expand architecture, stack, and preview</span>
+            </div>
             <div class="filter-group" role="group" aria-label="Filter projects">
               <button type="button" class="pill is-active" data-project-filter="all">All <span class="pill-n">6</span></button>
               <button type="button" class="pill" data-project-filter="public">Public <span class="pill-n">2</span></button>
@@ -179,16 +191,73 @@
             </div>
           </div>
 
-          <ul class="projects">
-            <li class="project" data-access="private" data-search="TD3 construction lending finance Tennant Developments draws wires payoffs builder portal docs">
+          <ul class="projects" id="projects-grid">
+            <!-- TD3 -->
+            <li class="project" id="proj-td3" data-project-id="td3" data-access="private" style="view-transition-name: proj-td3">
               <div class="project-head">
                 <div>
                   <span class="project-kicker">Construction Finance</span>
                   <h3 class="what">TD3</h3>
                 </div>
-                <span class="badge">Private</span>
+                <div class="project-head-right">
+                  <span class="badge">Private</span>
+                  <button type="button" class="expand-btn" data-expand="td3" aria-expanded="false" aria-controls="detail-td3" aria-label="Expand TD3 showcase">
+                    <span class="expand-label">Inspect</span>
+                    <span class="expand-glyph" aria-hidden="true">⤢</span>
+                  </button>
+                </div>
               </div>
-              <p class="role">Lender-side construction-loan platform built for Tennant Developments. Replaces spreadsheets and email threads with one auditable system covering origination, standardized budgets, AI invoice matching, draw inspections, wire batches, payoffs, and a permission-scoped builder portal.</p>
+
+              <p class="role project-summary">Lender-side construction-loan platform built for Tennant Developments. Replaces spreadsheets and email threads with one auditable system covering origination, standardized budgets, AI invoice matching, draws, wire batches, payoffs, and a builder portal.</p>
+
+              <div class="project-detail" id="detail-td3" hidden>
+                <div class="showcase-stage">
+                  <div class="browser-chrome">
+                    <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="chrome-url">td3.tennantdevelopments.com</span>
+                    <span class="chrome-tag">Production</span>
+                  </div>
+                  <a class="stage-frame" href="https://td3.tennantdevelopments.com" aria-label="Open TD3 sign in">
+                    <img src="img/projects/td3.jpg" alt="TD3 construction finance login screen" width="1120" height="700" loading="lazy">
+                  </a>
+                </div>
+
+                <div class="detail-columns">
+                  <div class="detail-narrative">
+                    <h4>Engineering &amp; Architecture</h4>
+                    <p>Built to eliminate version ambiguity and manual reconciliation across active construction loans. Both internal lending staff and external homebuilders sign into the same codebase with row-level permission scoping.</p>
+                    <ul class="detail-points">
+                      <li><strong>Polymorphic AI workspace:</strong> Single command canvas resolves natural-language queries, project codes, and slash actions inline.</li>
+                      <li><strong>Automated draw &amp; invoice pipeline:</strong> AI maps incoming builder invoices directly to standardized cost codes and flags budget variances before funding.</li>
+                      <li><strong>Actionable notifications:</strong> Outlook Adaptive Cards let approvers confirm wire dates and payoffs without leaving their inbox.</li>
+                    </ul>
+                  </div>
+
+                  <aside class="detail-specs">
+                    <div class="spec-block">
+                      <h4>Tech Stack</h4>
+                      <ul class="stack-list">
+                        <li>Next.js 16</li>
+                        <li>React 19</li>
+                        <li>TypeScript</li>
+                        <li>Supabase + RLS</li>
+                        <li>Claude API</li>
+                        <li>Microsoft Graph</li>
+                        <li>Vercel</li>
+                      </ul>
+                    </div>
+                    <div class="spec-block">
+                      <h4>Specifications</h4>
+                      <dl class="spec-kv">
+                        <div><dt>Status</dt><dd>Live in production</dd></div>
+                        <div><dt>Users</dt><dd>Lending team &amp; builders</dd></div>
+                        <div><dt>Docs</dt><dd>Public architecture repo</dd></div>
+                      </dl>
+                    </div>
+                  </aside>
+                </div>
+              </div>
+
               <div class="project-foot">
                 <p class="project-links">
                   <a class="link-primary" href="https://td3.tennantdevelopments.com">Sign in <span aria-hidden="true">↗</span></a>
@@ -197,15 +266,72 @@
               </div>
             </li>
 
-            <li class="project" data-access="private" data-search="3D Plan Set Print Shop Plans architectural review blueprint PDF CAD 3D model construction">
+            <!-- 3D Plan Set -->
+            <li class="project" id="proj-plans" data-project-id="plans" data-access="private" style="view-transition-name: proj-plans">
               <div class="project-head">
                 <div>
                   <span class="project-kicker">3D Blueprints · ARC</span>
                   <h3 class="what">3D Plan Set</h3>
                 </div>
-                <span class="badge">Private</span>
+                <div class="project-head-right">
+                  <span class="badge">Private</span>
+                  <button type="button" class="expand-btn" data-expand="plans" aria-expanded="false" aria-controls="detail-plans" aria-label="Expand 3D Plan Set showcase">
+                    <span class="expand-label">Inspect</span>
+                    <span class="expand-glyph" aria-hidden="true">⤢</span>
+                  </button>
+                </div>
               </div>
-              <p class="role">Converts multi-page vector construction plan PDFs into linked, measurable 3D models with sheet overlays, window and door schedules, and automated revision comparisons. Built for Discovery West ARC reviewers, homebuilders, and construction-loan field inspections.</p>
+
+              <p class="role project-summary">Converts multi-page vector construction plan PDFs into linked, measurable 3D models with sheet overlays, window and door schedules, and automated revision comparisons for ARC reviewers, builders, and field inspections.</p>
+
+              <div class="project-detail" id="detail-plans" hidden>
+                <div class="showcase-stage">
+                  <div class="browser-chrome">
+                    <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="chrome-url">plans.tennantdevelopments.com</span>
+                    <span class="chrome-tag">Passkey Portal</span>
+                  </div>
+                  <a class="stage-frame" href="https://plans.tennantdevelopments.com" aria-label="Open 3D Plan Set sign in">
+                    <img src="img/projects/plans.jpg" alt="3D Plan Set passkey sign-in portal" width="1120" height="700" loading="lazy">
+                  </a>
+                </div>
+
+                <div class="detail-columns">
+                  <div class="detail-narrative">
+                    <h4>Engineering &amp; Architecture</h4>
+                    <p>Flipping between 30-page blueprint PDFs makes it hard to visualize massing, roof geometry, and subtle revisions. 3D Plan Set parses vector PDF linework and text directly into an interactive 3D building where every wall and roof stays painted with the original architectural drawings.</p>
+                    <ul class="detail-points">
+                      <li><strong>Vector PDF-to-3D pipeline:</strong> Extracts scaled geometry, OCRs raster sheets, verifies integrity, and bakes an offline-ready phone package.</li>
+                      <li><strong>Revision diffing (“What Changed”):</strong> Compares preliminary and final plan sets to isolate significant design shifts from minor sheet edits.</li>
+                      <li><strong>Private sharing &amp; passkeys:</strong> Granular per-recipient portals with WebAuthn passkeys, measurement tools, and zero search indexing.</li>
+                    </ul>
+                  </div>
+
+                  <aside class="detail-specs">
+                    <div class="spec-block">
+                      <h4>Tech Stack</h4>
+                      <ul class="stack-list">
+                        <li>React 19</li>
+                        <li>Three.js</li>
+                        <li>React Three Fiber</li>
+                        <li>PDF.js</li>
+                        <li>Zustand</li>
+                        <li>WebAuthn Passkeys</li>
+                        <li>Vercel</li>
+                      </ul>
+                    </div>
+                    <div class="spec-block">
+                      <h4>Specifications</h4>
+                      <dl class="spec-kv">
+                        <div><dt>Status</dt><dd>Live for ARC &amp; builders</dd></div>
+                        <div><dt>Input</dt><dd>Multi-page vector PDFs</dd></div>
+                        <div><dt>Offline</dt><dd>Baked mobile viewer</dd></div>
+                      </dl>
+                    </div>
+                  </aside>
+                </div>
+              </div>
+
               <div class="project-foot">
                 <p class="project-links">
                   <a class="link-primary" href="https://plans.tennantdevelopments.com">Sign in <span aria-hidden="true">↗</span></a>
@@ -213,15 +339,127 @@
               </div>
             </li>
 
-            <li class="project" data-access="private" data-search="NTAI Nutritional Therapy Association RAG curriculum AI study staff assistant plugins Claude">
+            <!-- NTAI -->
+            <li class="project" id="proj-ntai" data-project-id="ntai" data-access="private" style="view-transition-name: proj-ntai">
               <div class="project-head">
                 <div>
                   <span class="project-kicker">AI Knowledge · Education</span>
                   <h3 class="what">NTAI</h3>
                 </div>
-                <span class="badge">Private</span>
+                <div class="project-head-right">
+                  <span class="badge">Private</span>
+                  <button type="button" class="expand-btn" data-expand="ntai" aria-expanded="false" aria-controls="detail-ntai" aria-label="Expand NTAI showcase">
+                    <span class="expand-label">Inspect</span>
+                    <span class="expand-glyph" aria-hidden="true">⤢</span>
+                  </button>
+                </div>
               </div>
-              <p class="role">Cited AI study and staff assistant for the Nutritional Therapy Association, built over the school’s curriculum so students, instructors, and staff get verified answers with source citations inside NTA Connect and AI app plugins.</p>
+
+              <p class="role project-summary">Cited AI study and staff assistant for the Nutritional Therapy Association, built over the school’s curriculum so students, instructors, and staff get verified answers with source citations inside NTA Connect and AI app plugins.</p>
+
+              <div class="project-detail" id="detail-ntai" hidden>
+                <div class="showcase-stage">
+                  <div class="browser-chrome">
+                    <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="chrome-url">ntai · curriculum rag &amp; mcp architecture</span>
+                    <span class="chrome-tag">System Blueprint</span>
+                  </div>
+                  <div class="stage-schematic" role="img" aria-label="NTAI architecture diagram connecting curriculum corpus through citation-verified retrieval and OIDC/MCP server to NTA Connect and Claude plugins">
+                    <svg viewBox="0 0 840 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <pattern id="ntai-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="1"/>
+                        </pattern>
+                      </defs>
+                      <rect width="840" height="340" fill="url(#ntai-grid)"/>
+                      <!-- Left column: Knowledge sources -->
+                      <rect x="34" y="42" width="206" height="256" rx="8" class="sch-box"/>
+                      <text x="52" y="70" class="sch-kicker">01 · CURRICULUM CORPUS</text>
+                      <rect x="52" y="88" width="170" height="40" rx="5" class="sch-pill"/>
+                      <text x="66" y="112" class="sch-label">Textbooks &amp; Modules</text>
+                      <rect x="52" y="140" width="170" height="40" rx="5" class="sch-pill"/>
+                      <text x="66" y="164" class="sch-label">Lectures &amp; Guides</text>
+                      <rect x="52" y="192" width="170" height="40" rx="5" class="sch-pill"/>
+                      <text x="66" y="216" class="sch-label">NIH Fact Sheets</text>
+                      <text x="52" y="264" class="sch-meta">6,300+ indexed chunks</text>
+                      <text x="52" y="280" class="sch-meta">Named-reviewer approval gate</text>
+
+                      <!-- Connector 1 -->
+                      <path d="M 240 170 L 306 170" class="sch-wire"/>
+                      <polygon points="306,165 316,170 306,175" class="sch-arrow"/>
+
+                      <!-- Center column: NTAI Engine -->
+                      <rect x="316" y="42" width="212" height="256" rx="8" class="sch-box sch-box-core"/>
+                      <text x="334" y="70" class="sch-kicker sch-accent">02 · NTAI ENGINE</text>
+                      <text x="334" y="102" class="sch-title">Citation-Checked RAG</text>
+                      <rect x="334" y="120" width="176" height="34" rx="5" class="sch-pill"/>
+                      <text x="346" y="141" class="sch-label">Hybrid Retrieval + Evals</text>
+                      <rect x="334" y="164" width="176" height="34" rx="5" class="sch-pill"/>
+                      <text x="346" y="185" class="sch-label">MCP Server + OIDC Auth</text>
+                      <rect x="334" y="208" width="176" height="34" rx="5" class="sch-pill"/>
+                      <text x="346" y="229" class="sch-label">Role &amp; Privacy Guardrails</text>
+                      <text x="334" y="274" class="sch-meta">TypeScript · AWS · Postgres</text>
+
+                      <!-- Connectors 2 -->
+                      <path d="M 528 112 L 594 94" class="sch-wire"/>
+                      <path d="M 528 170 L 594 170" class="sch-wire"/>
+                      <path d="M 528 228 L 594 246" class="sch-wire"/>
+                      <polygon points="592,89 602,92 595,99" class="sch-arrow"/>
+                      <polygon points="592,165 602,170 592,175" class="sch-arrow"/>
+                      <polygon points="595,241 602,248 592,251" class="sch-arrow"/>
+
+                      <!-- Right column: Role Surfaces -->
+                      <rect x="602" y="52" width="204" height="68" rx="7" class="sch-box"/>
+                      <text x="618" y="78" class="sch-label-bold">NTA Student Plugin</text>
+                      <text x="618" y="98" class="sch-meta">Cited study · hints first</text>
+
+                      <rect x="602" y="136" width="204" height="68" rx="7" class="sch-box"/>
+                      <text x="618" y="162" class="sch-label-bold">NTA Staff Plugin</text>
+                      <text x="618" y="182" class="sch-meta">Curriculum lookup · PHI guard</text>
+
+                      <rect x="602" y="220" width="204" height="68" rx="7" class="sch-box"/>
+                      <text x="618" y="246" class="sch-label-bold">NTA Instructor Plugin</text>
+                      <text x="618" y="266" class="sch-meta">Mastery tracking · briefs</text>
+                    </svg>
+                  </div>
+                </div>
+
+                <div class="detail-columns">
+                  <div class="detail-narrative">
+                    <h4>Engineering &amp; Architecture</h4>
+                    <p>Instead of trapping institutional knowledge in a generic chatbot, NTAI meets learners and staff inside the AI tools they already use (via Model Context Protocol plugins) and inside NTA Connect. Every answer is grounded in approved curriculum text and checked against role-specific guardrails.</p>
+                    <ul class="detail-points">
+                      <li><strong>Role-scoped MCP plugins:</strong> Separate Student, Staff, and Instructor skills enforce academic integrity, hints-before-answers, and privacy boundaries.</li>
+                      <li><strong>Governed knowledge pipeline:</strong> Content updates pass automated retrieval evals and require named-reviewer approval before release.</li>
+                      <li><strong>Per-objective mastery:</strong> Tracks learner progress across curriculum objectives to surface gaps and generate targeted practice sets.</li>
+                    </ul>
+                  </div>
+
+                  <aside class="detail-specs">
+                    <div class="spec-block">
+                      <h4>Tech Stack</h4>
+                      <ul class="stack-list">
+                        <li>TypeScript</li>
+                        <li>MCP Server</li>
+                        <li>Anthropic SDK</li>
+                        <li>AWS Bedrock</li>
+                        <li>PostgreSQL</li>
+                        <li>OIDC Provider</li>
+                        <li>DBOS</li>
+                      </ul>
+                    </div>
+                    <div class="spec-block">
+                      <h4>Specifications</h4>
+                      <dl class="spec-kv">
+                        <div><dt>Corpus</dt><dd>6,300+ curriculum chunks</dd></div>
+                        <div><dt>Plugins</dt><dd>Student · Staff · Instructor</dd></div>
+                        <div><dt>Public Repo</dt><dd>grysngrhm-tech/NTAI-Plugins</dd></div>
+                      </dl>
+                    </div>
+                  </aside>
+                </div>
+              </div>
+
               <div class="project-foot">
                 <p class="project-links">
                   <a class="link-primary" href="https://github.com/grysngrhm-tech/NTAI-Plugins">Plugins &amp; docs <span aria-hidden="true">↗</span></a>
@@ -229,15 +467,71 @@
               </div>
             </li>
 
-            <li class="project" data-access="public" data-search="FireApproved wildfire home hardening materials plants evidence directory open data WUI">
+            <!-- FireApproved -->
+            <li class="project" id="proj-fireapproved" data-project-id="fireapproved" data-access="public" style="view-transition-name: proj-fireapproved">
               <div class="project-head">
                 <div>
                   <span class="project-kicker">Wildfire Evidence · Open Data</span>
                   <h3 class="what">FireApproved</h3>
                 </div>
-                <span class="badge badge-public">Public</span>
+                <div class="project-head-right">
+                  <span class="badge badge-public">Public</span>
+                  <button type="button" class="expand-btn" data-expand="fireapproved" aria-expanded="false" aria-controls="detail-fireapproved" aria-label="Expand FireApproved showcase">
+                    <span class="expand-label">Inspect</span>
+                    <span class="expand-glyph" aria-hidden="true">⤢</span>
+                  </button>
+                </div>
               </div>
-              <p class="role">Citation directory for wildfire-resistant construction and landscaping across 3,800+ plant records and hundreds of listed building materials. Issues no ratings of its own; every claim and status links directly to its underlying source document.</p>
+
+              <p class="role project-summary">Citation directory for wildfire-resistant construction and landscaping across 3,800+ plant records and hundreds of listed building materials. Issues no ratings of its own; every claim links directly to its underlying source document.</p>
+
+              <div class="project-detail" id="detail-fireapproved" hidden>
+                <div class="showcase-stage">
+                  <div class="browser-chrome">
+                    <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="chrome-url">fireapproved.com</span>
+                    <span class="chrome-tag">Public Directory</span>
+                  </div>
+                  <a class="stage-frame" href="https://fireapproved.com" aria-label="Open fireapproved.com">
+                    <img src="img/projects/fireapproved.jpg" alt="FireApproved wildfire home-hardening evidence directory homepage" width="1120" height="700" loading="lazy">
+                  </a>
+                </div>
+
+                <div class="detail-columns">
+                  <div class="detail-narrative">
+                    <h4>Engineering &amp; Architecture</h4>
+                    <p>Wildfire-hardening guidance is scattered across state fire-marshal listings, university extension PDFs, and local municipal codes. FireApproved unifies those primary documents into a fast, ZIP-localized static directory with zero guesswork and complete provenance.</p>
+                    <ul class="detail-points">
+                      <li><strong>ZIP-localized without tracking:</strong> Postal matching runs locally in the browser to surface applicable WUI codes, listed materials, and regional plant data.</li>
+                      <li><strong>3,801 plant records &amp; 395+ materials:</strong> Every entry pairs structured attributes with direct links to its 1968–2026 source publication.</li>
+                      <li><strong>Open-data twins (CC BY 4.0):</strong> Mirrored in JSON on GitHub, Zenodo, Hugging Face, Kaggle, and Wikidata for researchers and builders.</li>
+                    </ul>
+                  </div>
+
+                  <aside class="detail-specs">
+                    <div class="spec-block">
+                      <h4>Tech Stack</h4>
+                      <ul class="stack-list">
+                        <li>Astro</li>
+                        <li>Pagefind</li>
+                        <li>TypeScript</li>
+                        <li>MDX + YAML</li>
+                        <li>JSON Twins</li>
+                        <li>CC BY 4.0</li>
+                      </ul>
+                    </div>
+                    <div class="spec-block">
+                      <h4>Specifications</h4>
+                      <dl class="spec-kv">
+                        <div><dt>Plants</dt><dd>3,801 cited records</dd></div>
+                        <div><dt>Materials</dt><dd>395 listed assemblies</dd></div>
+                        <div><dt>Guides</dt><dd>192 code &amp; prep guides</dd></div>
+                      </dl>
+                    </div>
+                  </aside>
+                </div>
+              </div>
+
               <div class="project-foot">
                 <p class="project-links">
                   <a class="link-primary" href="https://fireapproved.com">fireapproved.com <span aria-hidden="true">↗</span></a>
@@ -246,15 +540,71 @@
               </div>
             </li>
 
-            <li class="project" data-access="public" data-search="The Bend Emblem civic archive history vector open source 1912 1913 Bend Oregon">
+            <!-- The Bend Emblem -->
+            <li class="project" id="proj-bendemblem" data-project-id="bendemblem" data-access="public" style="view-transition-name: proj-bendemblem">
               <div class="project-head">
                 <div>
                   <span class="project-kicker">Civic Archive · Open Source</span>
                   <h3 class="what">The Bend Emblem</h3>
                 </div>
-                <span class="badge badge-public">Public</span>
+                <div class="project-head-right">
+                  <span class="badge badge-public">Public</span>
+                  <button type="button" class="expand-btn" data-expand="bendemblem" aria-expanded="false" aria-controls="detail-bendemblem" aria-label="Expand The Bend Emblem showcase">
+                    <span class="expand-label">Inspect</span>
+                    <span class="expand-glyph" aria-hidden="true">⤢</span>
+                  </button>
+                </div>
               </div>
-              <p class="role">Digital museum and open-source vector package reviving Bend’s historic 1912–1913 civic emblem, complete with archival context and production-ready masters free for anyone to download, print, or machine.</p>
+
+              <p class="role project-summary">Digital museum and open-source vector package reviving Bend’s historic 1912–1913 civic emblem, complete with archival context and production-ready masters free for anyone to download, print, or machine.</p>
+
+              <div class="project-detail" id="detail-bendemblem" hidden>
+                <div class="showcase-stage">
+                  <div class="browser-chrome">
+                    <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="chrome-url">bendemblem.com</span>
+                    <span class="chrome-tag">Open Civic Archive</span>
+                  </div>
+                  <a class="stage-frame" href="https://bendemblem.com" aria-label="Open bendemblem.com">
+                    <img src="img/projects/bendemblem.jpg" alt="The Bend Emblem digital museum homepage" width="1120" height="700" loading="lazy">
+                  </a>
+                </div>
+
+                <div class="detail-columns">
+                  <div class="detail-narrative">
+                    <h4>Engineering &amp; Architecture</h4>
+                    <p>First printed across a full page of the Bend Bulletin on July 3, 1912, the Bend Emblem was sworn to be worn every day “until Bend has a population of one hundred thousand.” With Bend crossing that milestone, this site preserves the original 1913 history and releases clean modern geometry back to the community.</p>
+                    <ul class="detail-points">
+                      <li><strong>Automated production build:</strong> Generates precision SVG, CNC-ready DXF, print PDF, and raster packages from canonical vector masters.</li>
+                      <li><strong>Deep-zoom archival viewer:</strong> Uses OpenSeadragon tiles so visitors can inspect 1912–1913 newspaper clippings and historic ephemera at full resolution.</li>
+                      <li><strong>Public domain spirit:</strong> Open repository and download kit requiring no permission for shirts, signage, metalwork, or local businesses.</li>
+                    </ul>
+                  </div>
+
+                  <aside class="detail-specs">
+                    <div class="spec-block">
+                      <h4>Tech Stack</h4>
+                      <ul class="stack-list">
+                        <li>Astro</li>
+                        <li>OpenSeadragon</li>
+                        <li>SVG / DXF</li>
+                        <li>PDFKit</li>
+                        <li>Sharp</li>
+                        <li>TypeScript</li>
+                      </ul>
+                    </div>
+                    <div class="spec-block">
+                      <h4>Specifications</h4>
+                      <dl class="spec-kv">
+                        <div><dt>Origin</dt><dd>Bend Bulletin, 1912</dd></div>
+                        <div><dt>Outputs</dt><dd>SVG · DXF · PDF · PNG</dd></div>
+                        <div><dt>License</dt><dd>Free to use</dd></div>
+                      </dl>
+                    </div>
+                  </aside>
+                </div>
+              </div>
+
               <div class="project-foot">
                 <p class="project-links">
                   <a class="link-primary" href="https://bendemblem.com">bendemblem.com <span aria-hidden="true">↗</span></a>
@@ -263,15 +613,70 @@
               </div>
             </li>
 
-            <li class="project" data-access="private" data-search="Family Tree genealogy wheel encrypted Cloudflare Pages heirloom books">
+            <!-- Family Tree -->
+            <li class="project" id="proj-family" data-project-id="family" data-access="private" style="view-transition-name: proj-family">
               <div class="project-head">
                 <div>
                   <span class="project-kicker">Genealogy · Client-Side Crypto</span>
                   <h3 class="what">Family Tree</h3>
                 </div>
-                <span class="badge">Private</span>
+                <div class="project-head-right">
+                  <span class="badge">Private</span>
+                  <button type="button" class="expand-btn" data-expand="family" aria-expanded="false" aria-controls="detail-family" aria-label="Expand Family Tree showcase">
+                    <span class="expand-label">Inspect</span>
+                    <span class="expand-glyph" aria-hidden="true">⤢</span>
+                  </button>
+                </div>
               </div>
-              <p class="role">Interactive, source-cited genealogy wheel backed by PBKDF2 and AES-256-GCM client-side encryption, branch-specific QR access, and an automated pipeline that typesets matching printable heirloom books and posters.</p>
+
+              <p class="role project-summary">Interactive, source-cited genealogy wheel backed by PBKDF2 and AES-256-GCM client-side encryption, branch-specific QR access, and an automated pipeline that typesets matching printable heirloom books and posters.</p>
+
+              <div class="project-detail" id="detail-family" hidden>
+                <div class="showcase-stage">
+                  <div class="browser-chrome">
+                    <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="chrome-url">family.graysongraham.com</span>
+                    <span class="chrome-tag">Encrypted Static App</span>
+                  </div>
+                  <a class="stage-frame" href="https://family.graysongraham.com" aria-label="Open Family Tree unlock page">
+                    <img src="img/projects/family-tree.jpg" alt="Graham Family Tree encrypted unlock screen" width="1120" height="700" loading="lazy">
+                  </a>
+                </div>
+
+                <div class="detail-columns">
+                  <div class="detail-narrative">
+                    <h4>Engineering &amp; Architecture</h4>
+                    <p>A plain-text, git-versioned genealogy corpus compiled into both a zero-server interactive SVG fan wheel and physical hand-bound heirloom books. Because living relatives appear in the records, every byte of data is encrypted before leaving my machine and decrypted exclusively in the visitor’s browser.</p>
+                    <ul class="detail-points">
+                      <li><strong>Zero-knowledge static hosting:</strong> PBKDF2 (1,000,000 rounds) + AES-256-GCM seals every record, transcript, and archival scan behind HMAC-obfuscated paths.</li>
+                      <li><strong>Branch-scoped QR codes:</strong> Each printed book carries a fragment-key QR code that unlocks directly to that relative’s branch without hitting the server.</li>
+                      <li><strong>Physics-driven SVG wheel:</strong> Direct touch-and-drag manipulation with critically damped springs, record lightbox, and full-tree search.</li>
+                    </ul>
+                  </div>
+
+                  <aside class="detail-specs">
+                    <div class="spec-block">
+                      <h4>Tech Stack</h4>
+                      <ul class="stack-list">
+                        <li>Vanilla JS + SVG</li>
+                        <li>WebCrypto API</li>
+                        <li>AES-256-GCM</li>
+                        <li>Python + WeasyPrint</li>
+                        <li>Cloudflare Pages</li>
+                      </ul>
+                    </div>
+                    <div class="spec-block">
+                      <h4>Specifications</h4>
+                      <dl class="spec-kv">
+                        <div><dt>Crypto</dt><dd>PBKDF2 · 1M rounds</dd></div>
+                        <div><dt>Print</dt><dd>Typeset heirloom books</dd></div>
+                        <div><dt>Hosting</dt><dd>Static edge · no server</dd></div>
+                      </dl>
+                    </div>
+                  </aside>
+                </div>
+              </div>
+
               <div class="project-foot">
                 <p class="project-links">
                   <a class="link-primary" href="https://family.graysongraham.com">Sign in <span aria-hidden="true">↗</span></a>
@@ -633,7 +1038,7 @@
               <a rel="me" href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/2273623">NMLS 2273623</a>
             </p>
           </div>
-          <p class="footer-note">Zero frameworks, zero trackers. Press <kbd class="kbd kbd-inline">⌘K</kbd> anytime to search or switch themes.</p>
+          <p class="footer-note">Zero frameworks, zero trackers. Press <kbd class="kbd kbd-inline">⌘K</kbd> anytime to search, expand projects, or switch themes.</p>
         </footer>
       </div>
     </main>

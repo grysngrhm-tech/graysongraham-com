@@ -63,26 +63,102 @@
   });
 
   /* ------------------------------------------------------------------
-     3. Project filter pills (All / Public / Private)
+     3. Interactive 4-Tile Project Showcase Expansion
      ------------------------------------------------------------------ */
-  var projectBtns = document.querySelectorAll('[data-project-filter]');
-  var projectItems = document.querySelectorAll('.projects .project');
+  var projectItems = Array.prototype.slice.call(document.querySelectorAll('.projects .project'));
+  var expandedId = null;
 
-  projectBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var filter = btn.getAttribute('data-project-filter');
-      projectBtns.forEach(function (b) {
-        b.classList.toggle('is-active', b === btn);
+  function applyExpandedState(nextId) {
+    expandedId = nextId;
+    projectItems.forEach(function (item) {
+      var id = item.getAttribute('data-project-id');
+      var isOpen = id === expandedId;
+      item.classList.toggle('is-expanded', isOpen);
+
+      var detail = item.querySelector('.project-detail');
+      if (detail) detail.hidden = !isOpen;
+
+      var btn = item.querySelector('[data-expand]');
+      if (btn) {
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        var label = btn.querySelector('.expand-label');
+        var glyph = btn.querySelector('.expand-glyph');
+        if (label) label.textContent = isOpen ? 'Close' : 'Inspect';
+        if (glyph) glyph.textContent = isOpen ? '×' : '⤢';
+      }
+    });
+  }
+
+  function setExpandedProject(id, shouldScroll) {
+    var nextId = expandedId === id ? null : id;
+    var targetItem = nextId ? document.querySelector('.project[data-project-id="' + nextId + '"]') : null;
+
+    if (targetItem && targetItem.classList.contains('is-hidden')) {
+      applyProjectFilter('all');
+    }
+
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (document.startViewTransition && !prefersReduced) {
+      var vt = document.startViewTransition(function () {
+        applyExpandedState(nextId);
       });
-      projectItems.forEach(function (item) {
-        var match = filter === 'all' || item.getAttribute('data-access') === filter;
-        item.classList.toggle('is-hidden', !match);
+      if (shouldScroll && targetItem) {
+        vt.finished.then(function () {
+          targetItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }).catch(function () {});
+      }
+    } else {
+      applyExpandedState(nextId);
+      if (shouldScroll && targetItem) {
+        targetItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+  }
+
+  projectItems.forEach(function (item) {
+    var id = item.getAttribute('data-project-id');
+    var btn = item.querySelector('[data-expand]');
+
+    if (btn) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setExpandedProject(id, true);
       });
+    }
+
+    item.addEventListener('click', function (e) {
+      if (e.target.closest('a, button')) return;
+      if (item.classList.contains('is-expanded')) return;
+      setExpandedProject(id, true);
     });
   });
 
   /* ------------------------------------------------------------------
-     4. Timeline category filter pills (All / Real Estate / Boards / HOA & ARC)
+     4. Project filter pills (All / Public / Private)
+     ------------------------------------------------------------------ */
+  var projectBtns = document.querySelectorAll('[data-project-filter]');
+
+  function applyProjectFilter(filter) {
+    projectBtns.forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-project-filter') === filter);
+    });
+    projectItems.forEach(function (item) {
+      var match = filter === 'all' || item.getAttribute('data-access') === filter;
+      item.classList.toggle('is-hidden', !match);
+      if (!match && item.getAttribute('data-project-id') === expandedId) {
+        applyExpandedState(null);
+      }
+    });
+  }
+
+  projectBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyProjectFilter(btn.getAttribute('data-project-filter'));
+    });
+  });
+
+  /* ------------------------------------------------------------------
+     5. Timeline category filter pills (All / Real Estate / Boards / HOA & ARC)
      ------------------------------------------------------------------ */
   var roleBtns = document.querySelectorAll('[data-role-filter]');
   var roleItems = document.querySelectorAll('.timeline li[data-category]');
@@ -115,7 +191,7 @@
   });
 
   /* ------------------------------------------------------------------
-     5. Interactive Tenure Map jump + highlight
+     6. Interactive Tenure Map jump + highlight
      ------------------------------------------------------------------ */
   function jumpToElement(id) {
     var target = document.getElementById(id);
@@ -139,7 +215,7 @@
   });
 
   /* ------------------------------------------------------------------
-     6. Scroll-spy navigation in left rail
+     7. Scroll-spy navigation in left rail
      ------------------------------------------------------------------ */
   var navLinks = document.querySelectorAll('.rail-nav a[data-nav]');
   var sections = ['projects', 'timeline', 'earlier']
@@ -166,7 +242,7 @@
   }
 
   /* ------------------------------------------------------------------
-     7. Command Palette (Cmd+K / Ctrl+K / /)
+     8. Command Palette (Cmd+K / Ctrl+K / /)
      ------------------------------------------------------------------ */
   var paletteBackdrop = document.getElementById('palette');
   var paletteInput = document.getElementById('palette-input');
@@ -176,11 +252,29 @@
   var lastFocused = null;
 
   function buildCommands() {
-    var cmds = [
+    var cmds = [];
+
+    projectItems.forEach(function (item) {
+      var id = item.getAttribute('data-project-id');
+      var titleEl = item.querySelector('.what');
+      var kickerEl = item.querySelector('.project-kicker');
+      if (!titleEl || !id) return;
+      cmds.push({
+        title: 'Inspect ' + titleEl.textContent.trim(),
+        sub: (kickerEl ? kickerEl.textContent.trim() + ' · ' : '') + 'Expand showcase preview & architecture',
+        kind: 'Showcase',
+        action: function () {
+          if (expandedId !== id) setExpandedProject(id, true);
+          else item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    });
+
+    cmds.push(
       {
         title: 'TD3 — Sign in',
         sub: 'td3.tennantdevelopments.com · Construction lending platform',
-        kind: 'Project',
+        kind: 'Login',
         action: function () { window.open('https://td3.tennantdevelopments.com', '_blank', 'noopener'); }
       },
       {
@@ -192,7 +286,7 @@
       {
         title: '3D Plan Set — Sign in',
         sub: 'plans.tennantdevelopments.com · 3D construction plan viewer',
-        kind: 'Project',
+        kind: 'Login',
         action: function () { window.open('https://plans.tennantdevelopments.com', '_blank', 'noopener'); }
       },
       {
@@ -222,10 +316,10 @@
       {
         title: 'Family Tree — Sign in',
         sub: 'family.graysongraham.com · Encrypted genealogy wheel',
-        kind: 'Project',
+        kind: 'Login',
         action: function () { window.open('https://family.graysongraham.com', '_blank', 'noopener'); }
       }
-    ];
+    );
 
     document.querySelectorAll('.timeline li[id]').forEach(function (li) {
       var titleEl = li.querySelector('.what');
@@ -321,12 +415,8 @@
       li.appendChild(main);
       li.appendChild(k);
 
-      li.addEventListener('mouseenter', function () {
-        setSelected(idx);
-      });
-      li.addEventListener('click', function () {
-        executeCommand(idx);
-      });
+      li.addEventListener('mouseenter', function () { setSelected(idx); });
+      li.addEventListener('click', function () { executeCommand(idx); });
 
       paletteList.appendChild(li);
     });
@@ -410,9 +500,14 @@
     } else if (!inField && e.key === '/' && paletteBackdrop.hidden) {
       e.preventDefault();
       openPalette();
-    } else if (e.key === 'Escape' && !paletteBackdrop.hidden) {
-      e.preventDefault();
-      closePalette();
+    } else if (e.key === 'Escape') {
+      if (!paletteBackdrop.hidden) {
+        e.preventDefault();
+        closePalette();
+      } else if (expandedId) {
+        e.preventDefault();
+        setExpandedProject(expandedId, false);
+      }
     }
   });
 })();

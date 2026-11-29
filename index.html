@@ -214,12 +214,68 @@
                 <div class="showcase-stage">
                   <div class="browser-chrome">
                     <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="chrome-url">td3.tennantdevelopments.com</span>
-                    <span class="chrome-tag">Production</span>
+                    <span class="chrome-url">td3 · construction-loan lifecycle</span>
+                    <span class="chrome-tag">System Blueprint</span>
                   </div>
-                  <a class="stage-frame" href="https://td3.tennantdevelopments.com" aria-label="Open TD3 sign in">
-                    <img src="img/projects/td3.jpg" alt="TD3 construction finance login screen" width="1120" height="700" loading="lazy">
-                  </a>
+                  <div class="stage-schematic" role="img" aria-label="TD3 architecture diagram showing loan origination and builder invoices flowing through the TD3 AI engine into draw funding, wire batches, and Outlook approvals">
+                    <svg viewBox="0 0 840 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <pattern id="td3-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="1"/>
+                        </pattern>
+                      </defs>
+                      <rect width="840" height="340" fill="url(#td3-grid)"/>
+
+                      <!-- Left: Intake & Builder Portal -->
+                      <rect x="30" y="38" width="212" height="264" rx="8" class="sch-box"/>
+                      <text x="48" y="66" class="sch-kicker">01 · ORIGINATION &amp; INTAKE</text>
+                      <rect x="48" y="84" width="176" height="42" rx="5" class="sch-pill"/>
+                      <text x="62" y="109" class="sch-label">Loans &amp; Cost Budgets</text>
+                      <rect x="48" y="138" width="176" height="42" rx="5" class="sch-pill"/>
+                      <text x="62" y="163" class="sch-label">Builder Portal Draws</text>
+                      <rect x="48" y="192" width="176" height="42" rx="5" class="sch-pill"/>
+                      <text x="62" y="217" class="sch-label">Invoices &amp; Lien Waivers</text>
+                      <text x="48" y="264" class="sch-meta">Same codebase · RLS scoped</text>
+                      <text x="48" y="282" class="sch-meta">Builders see only own loans</text>
+
+                      <!-- Connector 1 -->
+                      <path d="M 242 170 L 296 170" class="sch-wire"/>
+                      <polygon points="296,165 306,170 296,175" class="sch-arrow"/>
+
+                      <!-- Center: TD3 Core Engine -->
+                      <rect x="306" y="38" width="228" height="264" rx="8" class="sch-box sch-box-core"/>
+                      <text x="324" y="66" class="sch-kicker sch-accent">02 · TD3 CORE ENGINE</text>
+                      <text x="324" y="96" class="sch-title">Unified Loan Ledger</text>
+                      <rect x="324" y="114" width="192" height="36" rx="5" class="sch-pill"/>
+                      <text x="336" y="136" class="sch-label">AI Invoice → Cost Code Match</text>
+                      <rect x="324" y="160" width="192" height="36" rx="5" class="sch-pill"/>
+                      <text x="336" y="182" class="sch-label">Polymorphic Search Canvas</text>
+                      <rect x="324" y="206" width="192" height="36" rx="5" class="sch-pill"/>
+                      <text x="336" y="228" class="sch-label">Variance &amp; Audit Trail</text>
+                      <text x="324" y="274" class="sch-meta">Next.js 16 · Supabase · Claude</text>
+
+                      <!-- Connectors 2 -->
+                      <path d="M 534 112 L 588 94" class="sch-wire"/>
+                      <path d="M 534 170 L 588 170" class="sch-wire"/>
+                      <path d="M 534 228 L 588 246" class="sch-wire"/>
+                      <polygon points="586,89 596,92 589,99" class="sch-arrow"/>
+                      <polygon points="586,165 596,170 586,175" class="sch-arrow"/>
+                      <polygon points="589,241 596,248 586,251" class="sch-arrow"/>
+
+                      <!-- Right: Execution & Approvals -->
+                      <rect x="596" y="48" width="214" height="68" rx="7" class="sch-box"/>
+                      <text x="612" y="75" class="sch-label-bold">Draw &amp; Staging Queue</text>
+                      <text x="612" y="95" class="sch-meta">Live portfolio &amp; inspection</text>
+
+                      <rect x="596" y="136" width="214" height="68" rx="7" class="sch-box"/>
+                      <text x="612" y="163" class="sch-label-bold">Wire Batches &amp; Payoffs</text>
+                      <text x="612" y="183" class="sch-meta">Staged funding · payoff calc</text>
+
+                      <rect x="596" y="224" width="214" height="68" rx="7" class="sch-box"/>
+                      <text x="612" y="251" class="sch-label-bold">Outlook Adaptive Cards</text>
+                      <text x="612" y="271" class="sch-meta">One-click inbox approvals</text>
+                    </svg>
+                  </div>
                 </div>
 
                 <div class="detail-columns">
@@ -288,12 +344,84 @@
                 <div class="showcase-stage">
                   <div class="browser-chrome">
                     <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="chrome-url">plans.tennantdevelopments.com</span>
-                    <span class="chrome-tag">Passkey Portal</span>
+                    <span class="chrome-url">3d plan set · vector pdf to 3d geometry pipeline</span>
+                    <span class="chrome-tag">System Blueprint</span>
                   </div>
-                  <a class="stage-frame" href="https://plans.tennantdevelopments.com" aria-label="Open 3D Plan Set sign in">
-                    <img src="img/projects/plans.jpg" alt="3D Plan Set passkey sign-in portal" width="1120" height="700" loading="lazy">
-                  </a>
+                  <div class="stage-schematic" role="img" aria-label="3D Plan Set architecture diagram showing vector construction plan PDFs converted into an isometric 3D building model with sheet overlays, revision diffing, and offline passkey sharing">
+                    <svg viewBox="0 0 840 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <pattern id="plans-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="1"/>
+                        </pattern>
+                      </defs>
+                      <rect width="840" height="340" fill="url(#plans-grid)"/>
+
+                      <!-- Left: Vector PDF Intake -->
+                      <rect x="30" y="38" width="204" height="264" rx="8" class="sch-box"/>
+                      <text x="48" y="66" class="sch-kicker">01 · PLAN SET PDF</text>
+                      <!-- Mini blueprint sheet stack -->
+                      <rect x="54" y="88" width="156" height="96" rx="4" class="sch-pill"/>
+                      <path d="M 70 112 H 154 V 164 H 70 Z M 108 112 V 164 M 154 134 H 192 V 164 H 154" class="sch-draft" stroke-width="1.3"/>
+                      <path d="M 108 136 A 14 14 0 0 1 122 150" class="sch-draft-accent" stroke-width="1.2"/>
+                      <text x="64" y="104" class="sch-micro">SHEET A1.0 · SCALE 1/4"=1'-0"</text>
+                      <text x="48" y="212" class="sch-label">Vector Linework + OCR</text>
+                      <text x="48" y="234" class="sch-meta">Floor plans · elevations</text>
+                      <text x="48" y="252" class="sch-meta">Roof · site · schedules</text>
+                      <text x="48" y="280" class="sch-meta">Deterministic intake CLI</text>
+
+                      <!-- Connector 1 -->
+                      <path d="M 234 170 L 282 170" class="sch-wire"/>
+                      <polygon points="282,165 292,170 282,175" class="sch-arrow"/>
+
+                      <!-- Center: Isometric 3D Geometry Model -->
+                      <rect x="292" y="38" width="256" height="264" rx="8" class="sch-box sch-box-core"/>
+                      <text x="310" y="66" class="sch-kicker sch-accent">02 · 3D GEOMETRY &amp; DIFF</text>
+                      <!-- Isometric House Wireframe -->
+                      <g transform="translate(332, 86)">
+                        <!-- Ground footprint plane -->
+                        <polygon points="88,128 168,88 88,48 8,88" class="sch-iso-fill" stroke-dasharray="3 3"/>
+                        <!-- Back / Left / Right walls -->
+                        <polygon points="22,88 88,122 88,68 22,34" class="sch-iso-wall"/>
+                        <polygon points="88,122 154,88 154,34 88,68" class="sch-iso-wall-alt"/>
+                        <!-- Gable roof -->
+                        <polygon points="16,36 88,72 88,18 54,4" class="sch-iso-roof"/>
+                        <polygon points="88,72 160,36 122,4 88,18" class="sch-iso-roof-alt"/>
+                        <!-- Ridge & gable accent -->
+                        <path d="M 54,4 L 122,4 M 88,18 L 88,122" class="sch-draft-accent" stroke-width="1.5"/>
+                        <!-- Windows & Door -->
+                        <polygon points="40,80 58,89 58,64 40,55" class="sch-pill"/>
+                        <polygon points="104,96 120,88 120,66 104,74" class="sch-pill"/>
+                        <polygon points="130,83 144,76 144,58 130,65" class="sch-pill"/>
+                        <!-- Dimension callout line -->
+                        <path d="M 22,102 L 88,136" class="sch-draft-accent" stroke-width="1" stroke-dasharray="2 2"/>
+                        <text x="12" y="130" class="sch-micro">38'-6"</text>
+                      </g>
+                      <text x="310" y="252" class="sch-label">Walls Painted with Drawings</text>
+                      <text x="310" y="272" class="sch-meta">Rev diff · measure · schedules</text>
+                      <text x="310" y="288" class="sch-meta">Three.js · React Three Fiber</text>
+
+                      <!-- Connectors 2 -->
+                      <path d="M 548 112 L 594 94" class="sch-wire"/>
+                      <path d="M 548 170 L 594 170" class="sch-wire"/>
+                      <path d="M 548 228 L 594 246" class="sch-wire"/>
+                      <polygon points="592,89 602,92 595,99" class="sch-arrow"/>
+                      <polygon points="592,165 602,170 592,175" class="sch-arrow"/>
+                      <polygon points="595,241 602,248 592,251" class="sch-arrow"/>
+
+                      <!-- Right: Field & ARC Delivery -->
+                      <rect x="602" y="48" width="208" height="68" rx="7" class="sch-box"/>
+                      <text x="618" y="75" class="sch-label-bold">ARC Design Review</text>
+                      <text x="618" y="95" class="sch-meta">Massing · setbacks · rev diffs</text>
+
+                      <rect x="602" y="136" width="208" height="68" rx="7" class="sch-box"/>
+                      <text x="618" y="163" class="sch-label-bold">Offline Phone Package</text>
+                      <text x="618" y="183" class="sch-meta">3D · sheets · search on jobsite</text>
+
+                      <rect x="602" y="224" width="208" height="68" rx="7" class="sch-box"/>
+                      <text x="618" y="251" class="sch-label-bold">Private Passkey Portal</text>
+                      <text x="618" y="271" class="sch-meta">Scoped grants · noindex links</text>
+                    </svg>
+                  </div>
                 </div>
 
                 <div class="detail-columns">
@@ -486,13 +614,75 @@
               <p class="role project-summary">Citation directory for wildfire-resistant construction and landscaping across 3,800+ plant records and hundreds of listed building materials. Issues no ratings of its own; every claim links directly to its underlying source document.</p>
 
               <div class="project-detail" id="detail-fireapproved" hidden>
-                <div class="showcase-stage">
+                <div class="showcase-stage" data-stage-group="fireapproved">
                   <div class="browser-chrome">
                     <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="chrome-url">fireapproved.com</span>
-                    <span class="chrome-tag">Public Directory</span>
+                    <span class="chrome-url">fireapproved.com · evidence provenance</span>
+                    <div class="stage-tabs" role="tablist" aria-label="FireApproved preview mode">
+                      <button type="button" class="stage-tab is-active" role="tab" aria-selected="true" data-stage-tab="blueprint">How It Works</button>
+                      <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage-tab="live">Live Site</button>
+                    </div>
                   </div>
-                  <a class="stage-frame" href="https://fireapproved.com" aria-label="Open fireapproved.com">
+
+                  <div class="stage-schematic" data-stage-panel="blueprint" role="img" aria-label="FireApproved architecture diagram linking state fire-marshal listings, extension research, and WUI codes into a ZIP-localized static directory and CC BY 4.0 open data mirrors">
+                    <svg viewBox="0 0 840 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <pattern id="fire-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="1"/>
+                        </pattern>
+                      </defs>
+                      <rect width="840" height="340" fill="url(#fire-grid)"/>
+
+                      <!-- Left: Primary Sources -->
+                      <rect x="30" y="38" width="212" height="264" rx="8" class="sch-box"/>
+                      <text x="48" y="66" class="sch-kicker">01 · PRIMARY SOURCES</text>
+                      <rect x="48" y="84" width="176" height="42" rx="5" class="sch-pill"/>
+                      <text x="62" y="109" class="sch-label">OSFM BML Listings</text>
+                      <rect x="48" y="138" width="176" height="42" rx="5" class="sch-pill"/>
+                      <text x="62" y="163" class="sch-label">Extension Plant Studies</text>
+                      <rect x="48" y="192" width="176" height="42" rx="5" class="sch-pill"/>
+                      <text x="62" y="217" class="sch-label">Adopted WUI &amp; R327</text>
+                      <text x="48" y="264" class="sch-meta">Documents 1968–2026</text>
+                      <text x="48" y="282" class="sch-meta">Zero proprietary ratings</text>
+
+                      <!-- Connector 1 -->
+                      <path d="M 242 170 L 296 170" class="sch-wire"/>
+                      <polygon points="296,165 306,170 296,175" class="sch-arrow"/>
+
+                      <!-- Center: Citation Graph -->
+                      <rect x="306" y="38" width="228" height="264" rx="8" class="sch-box sch-box-core"/>
+                      <text x="324" y="66" class="sch-kicker sch-accent">02 · CITATION DIRECTORY</text>
+                      <text x="324" y="96" class="sch-title">Source-Linked Graph</text>
+                      <rect x="324" y="114" width="192" height="36" rx="5" class="sch-pill"/>
+                      <text x="336" y="136" class="sch-label">3,801 Plant Records</text>
+                      <rect x="324" y="160" width="192" height="36" rx="5" class="sch-pill"/>
+                      <text x="336" y="182" class="sch-label">395 Listed Materials</text>
+                      <rect x="324" y="206" width="192" height="36" rx="5" class="sch-pill"/>
+                      <text x="336" y="228" class="sch-label">192 Code &amp; Prep Guides</text>
+                      <text x="324" y="274" class="sch-meta">Astro · Pagefind · JSON Twins</text>
+
+                      <!-- Connectors 2 -->
+                      <path d="M 534 128 L 588 106" class="sch-wire"/>
+                      <path d="M 534 212 L 588 234" class="sch-wire"/>
+                      <polygon points="586,101 596,104 589,111" class="sch-arrow"/>
+                      <polygon points="589,229 596,236 586,239" class="sch-arrow"/>
+
+                      <!-- Right: Delivery -->
+                      <rect x="596" y="54" width="214" height="102" rx="7" class="sch-box"/>
+                      <text x="612" y="84" class="sch-label-bold">Local ZIP Matching</text>
+                      <text x="612" y="106" class="sch-meta">Runs in-browser · 53 states</text>
+                      <text x="612" y="124" class="sch-meta">ZIP never leaves device</text>
+                      <text x="612" y="142" class="sch-meta">Instant Pagefind search</text>
+
+                      <rect x="596" y="182" width="214" height="102" rx="7" class="sch-box"/>
+                      <text x="612" y="212" class="sch-label-bold">CC BY 4.0 Open Data</text>
+                      <text x="612" y="234" class="sch-meta">GitHub · Zenodo DOIs</text>
+                      <text x="612" y="252" class="sch-meta">Hugging Face · Kaggle</text>
+                      <text x="612" y="270" class="sch-meta">Wikidata linked entities</text>
+                    </svg>
+                  </div>
+
+                  <a class="stage-frame" data-stage-panel="live" href="https://fireapproved.com" aria-label="Open fireapproved.com" hidden>
                     <img src="img/projects/fireapproved.jpg" alt="FireApproved wildfire home-hardening evidence directory homepage" width="1120" height="700" loading="lazy">
                   </a>
                 </div>
@@ -559,13 +749,84 @@
               <p class="role project-summary">Digital museum and open-source vector package reviving Bend’s historic 1912–1913 civic emblem, complete with archival context and production-ready masters free for anyone to download, print, or machine.</p>
 
               <div class="project-detail" id="detail-bendemblem" hidden>
-                <div class="showcase-stage">
+                <div class="showcase-stage" data-stage-group="bendemblem">
                   <div class="browser-chrome">
                     <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="chrome-url">bendemblem.com</span>
-                    <span class="chrome-tag">Open Civic Archive</span>
+                    <span class="chrome-url">bendemblem.com · vector &amp; archive pipeline</span>
+                    <div class="stage-tabs" role="tablist" aria-label="The Bend Emblem preview mode">
+                      <button type="button" class="stage-tab is-active" role="tab" aria-selected="true" data-stage-tab="blueprint">How It Works</button>
+                      <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage-tab="live">Live Site</button>
+                    </div>
                   </div>
-                  <a class="stage-frame" href="https://bendemblem.com" aria-label="Open bendemblem.com">
+
+                  <div class="stage-schematic" data-stage-panel="blueprint" role="img" aria-label="The Bend Emblem pipeline diagram showing 1912 Bend Bulletin archival scans and canonical vector geometry compiled into SVG, DXF, PDF, and an OpenSeadragon digital museum">
+                    <svg viewBox="0 0 840 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <pattern id="bend-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="1"/>
+                        </pattern>
+                      </defs>
+                      <rect width="840" height="340" fill="url(#bend-grid)"/>
+
+                      <!-- Left: Historical Source -->
+                      <rect x="30" y="38" width="204" height="264" rx="8" class="sch-box"/>
+                      <text x="48" y="66" class="sch-kicker">01 · ARCHIVAL RECORD</text>
+                      <rect x="48" y="86" width="168" height="44" rx="5" class="sch-pill"/>
+                      <text x="62" y="112" class="sch-label">Bend Bulletin · 1912</text>
+                      <rect x="48" y="142" width="168" height="44" rx="5" class="sch-pill"/>
+                      <text x="62" y="168" class="sch-label">1913 Emblem Club Book</text>
+                      <rect x="48" y="198" width="168" height="44" rx="5" class="sch-pill"/>
+                      <text x="62" y="224" class="sch-label">Historic Ephemera</text>
+                      <text x="48" y="274" class="sch-meta">“Until 100,000 population”</text>
+
+                      <!-- Connector 1 -->
+                      <path d="M 234 170 L 284 170" class="sch-wire"/>
+                      <polygon points="284,165 294,170 284,175" class="sch-arrow"/>
+
+                      <!-- Center: Geometric Vector Master -->
+                      <rect x="294" y="38" width="252" height="264" rx="8" class="sch-box sch-box-core"/>
+                      <text x="312" y="66" class="sch-kicker sch-accent">02 · VECTOR MASTER</text>
+                      <!-- Geometric circular emblem construction drawing -->
+                      <g transform="translate(420, 162)">
+                        <line x1="-88" y1="0" x2="88" y2="0" class="sch-draft" stroke-dasharray="3 3"/>
+                        <line x1="0" y1="-78" x2="0" y2="78" class="sch-draft" stroke-dasharray="3 3"/>
+                        <circle r="64" class="sch-emblem-ring"/>
+                        <circle r="54" class="sch-draft-accent" stroke-width="1.2" stroke-dasharray="4 3"/>
+                        <text x="0" y="12" text-anchor="middle" class="sch-emblem-word">BEND</text>
+                        <!-- Registration crosshairs -->
+                        <circle cx="-64" cy="0" r="2.5" class="sch-arrow"/>
+                        <circle cx="64" cy="0" r="2.5" class="sch-arrow"/>
+                        <circle cx="0" cy="-64" r="2.5" class="sch-arrow"/>
+                        <circle cx="0" cy="64" r="2.5" class="sch-arrow"/>
+                        <text x="50" y="-52" class="sch-micro">Ø 1.000</text>
+                      </g>
+                      <text x="312" y="266" class="sch-label">Single Canonical Geometry</text>
+                      <text x="312" y="284" class="sch-meta">Preflight-checked · clean paths</text>
+
+                      <!-- Connectors 2 -->
+                      <path d="M 546 112 L 594 94" class="sch-wire"/>
+                      <path d="M 546 170 L 594 170" class="sch-wire"/>
+                      <path d="M 546 228 L 594 246" class="sch-wire"/>
+                      <polygon points="592,89 602,92 595,99" class="sch-arrow"/>
+                      <polygon points="592,165 602,170 592,175" class="sch-arrow"/>
+                      <polygon points="595,241 602,248 592,251" class="sch-arrow"/>
+
+                      <!-- Right: Built Outputs -->
+                      <rect x="602" y="48" width="208" height="68" rx="7" class="sch-box"/>
+                      <text x="618" y="75" class="sch-label-bold">CNC &amp; Print Masters</text>
+                      <text x="618" y="95" class="sch-meta">SVG · DXF · PDF · PNG kit</text>
+
+                      <rect x="602" y="136" width="208" height="68" rx="7" class="sch-box"/>
+                      <text x="618" y="163" class="sch-label-bold">Deep-Zoom Museum</text>
+                      <text x="618" y="183" class="sch-meta">OpenSeadragon archival tiles</text>
+
+                      <rect x="602" y="224" width="208" height="68" rx="7" class="sch-box"/>
+                      <text x="618" y="251" class="sch-label-bold">Open Civic Release</text>
+                      <text x="618" y="271" class="sch-meta">GitHub mirror · free to use</text>
+                    </svg>
+                  </div>
+
+                  <a class="stage-frame" data-stage-panel="live" href="https://bendemblem.com" aria-label="Open bendemblem.com" hidden>
                     <img src="img/projects/bendemblem.jpg" alt="The Bend Emblem digital museum homepage" width="1120" height="700" loading="lazy">
                   </a>
                 </div>
@@ -635,12 +896,85 @@
                 <div class="showcase-stage">
                   <div class="browser-chrome">
                     <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="chrome-url">family.graysongraham.com</span>
-                    <span class="chrome-tag">Encrypted Static App</span>
+                    <span class="chrome-url">family.graysongraham.com · zero-knowledge archive</span>
+                    <span class="chrome-tag">System Blueprint</span>
                   </div>
-                  <a class="stage-frame" href="https://family.graysongraham.com" aria-label="Open Family Tree unlock page">
-                    <img src="img/projects/family-tree.jpg" alt="Graham Family Tree encrypted unlock screen" width="1120" height="700" loading="lazy">
-                  </a>
+                  <div class="stage-schematic" role="img" aria-label="Family Tree architecture diagram showing plain-text genealogy records sealed with PBKDF2 and AES-256-GCM encryption into a client-side SVG fan wheel, branch QR codes, and printed heirloom books">
+                    <svg viewBox="0 0 840 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <pattern id="family-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="1"/>
+                        </pattern>
+                      </defs>
+                      <rect width="840" height="340" fill="url(#family-grid)"/>
+
+                      <!-- Left: Local Corpus & Crypto Seal -->
+                      <rect x="30" y="38" width="208" height="264" rx="8" class="sch-box"/>
+                      <text x="48" y="66" class="sch-kicker">01 · LOCAL BUILD (MAC)</text>
+                      <rect x="48" y="84" width="172" height="42" rx="5" class="sch-pill"/>
+                      <text x="62" y="109" class="sch-label">Cited Plain-Text Tree</text>
+                      <rect x="48" y="138" width="172" height="42" rx="5" class="sch-pill"/>
+                      <text x="62" y="163" class="sch-label">PBKDF2 · 1M Rounds</text>
+                      <rect x="48" y="192" width="172" height="42" rx="5" class="sch-pill"/>
+                      <text x="62" y="217" class="sch-label">AES-256-GCM + HMAC</text>
+                      <text x="48" y="264" class="sch-meta">Encrypted before upload</text>
+                      <text x="48" y="282" class="sch-meta">Automated leak check</text>
+
+                      <!-- Connector 1 -->
+                      <path d="M 238 170 L 286 170" class="sch-wire"/>
+                      <polygon points="286,165 296,170 286,175" class="sch-arrow"/>
+
+                      <!-- Center: Radial SVG Fan Wheel (Anonymous Geometry) -->
+                      <rect x="296" y="38" width="252" height="264" rx="8" class="sch-box sch-box-core"/>
+                      <text x="314" y="66" class="sch-kicker sch-accent">02 · CLIENT-SIDE WHEEL</text>
+                      <!-- Anonymous 4-generation radial fan arcs -->
+                      <g transform="translate(422, 212)">
+                        <!-- Outer ring (Gen 4) -->
+                        <path d="M -98 0 A 98 98 0 0 1 98 0" class="sch-draft" stroke-width="18" stroke-opacity="0.22"/>
+                        <!-- Highlighted branch wedge -->
+                        <path d="M 0 -98 A 98 98 0 0 1 69.3 -69.3" class="sch-draft-accent" stroke-width="18" stroke-opacity="0.32"/>
+                        <!-- Gen 3 -->
+                        <path d="M -74 0 A 74 74 0 0 1 74 0" class="sch-draft" stroke-width="16" stroke-opacity="0.32"/>
+                        <path d="M 0 -74 A 74 74 0 0 1 52.3 -52.3" class="sch-draft-accent" stroke-width="16" stroke-opacity="0.5"/>
+                        <!-- Gen 2 -->
+                        <path d="M -50 0 A 50 50 0 0 1 50 0" class="sch-draft" stroke-width="15" stroke-opacity="0.45"/>
+                        <path d="M 0 -50 A 50 50 0 0 1 35.4 -35.4" class="sch-draft-accent" stroke-width="15" stroke-opacity="0.72"/>
+                        <!-- Gen 1 hub -->
+                        <path d="M -24 0 A 24 24 0 0 1 24 0 Z" class="sch-iso-roof"/>
+                        <!-- Radial spokes -->
+                        <line x1="-108" y1="0" x2="108" y2="0" class="sch-draft"/>
+                        <line x1="0" y1="0" x2="0" y2="-108" class="sch-draft"/>
+                        <line x1="0" y1="0" x2="-76" y2="-76" class="sch-draft"/>
+                        <line x1="0" y1="0" x2="76" y2="-76" class="sch-draft"/>
+                        <line x1="0" y1="0" x2="-41" y2="-99" class="sch-draft" stroke-opacity="0.45"/>
+                        <line x1="0" y1="0" x2="41" y2="-99" class="sch-draft" stroke-opacity="0.45"/>
+                        <line x1="0" y1="0" x2="-99" y2="-41" class="sch-draft" stroke-opacity="0.45"/>
+                        <line x1="0" y1="0" x2="99" y2="-41" class="sch-draft" stroke-opacity="0.45"/>
+                      </g>
+                      <text x="314" y="254" class="sch-label">WebCrypto In-Browser Decrypt</text>
+                      <text x="314" y="274" class="sch-meta">Spring physics · record viewer</text>
+                      <text x="314" y="290" class="sch-meta">Static Cloudflare Pages edge</text>
+
+                      <!-- Connectors 2 -->
+                      <path d="M 548 128 L 594 106" class="sch-wire"/>
+                      <path d="M 548 212 L 594 234" class="sch-wire"/>
+                      <polygon points="592,101 602,104 595,111" class="sch-arrow"/>
+                      <polygon points="595,229 602,236 592,239" class="sch-arrow"/>
+
+                      <!-- Right: Access & Print -->
+                      <rect x="602" y="54" width="208" height="102" rx="7" class="sch-box"/>
+                      <text x="618" y="84" class="sch-label-bold">Branch QR Unlock</text>
+                      <text x="618" y="106" class="sch-meta">#k=… stays in browser</text>
+                      <text x="618" y="124" class="sch-meta">Never sent to server</text>
+                      <text x="618" y="142" class="sch-meta">Scoped per family line</text>
+
+                      <rect x="602" y="182" width="208" height="102" rx="7" class="sch-box"/>
+                      <text x="618" y="212" class="sch-label-bold">Heirloom Print Books</text>
+                      <text x="618" y="234" class="sch-meta">Typeset signature spreads</text>
+                      <text x="618" y="252" class="sch-meta">Matching wall posters</text>
+                      <text x="618" y="270" class="sch-meta">Back-cover QR key</text>
+                    </svg>
+                  </div>
                 </div>
 
                 <div class="detail-columns">

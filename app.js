@@ -133,6 +133,26 @@
     });
   });
 
+  /* Stage view tabs (How It Works / Live Site) on public project showcases */
+  document.querySelectorAll('[data-stage-group]').forEach(function (stage) {
+    var tabs = stage.querySelectorAll('[data-stage-tab]');
+    var panels = stage.querySelectorAll('[data-stage-panel]');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var target = tab.getAttribute('data-stage-tab');
+        tabs.forEach(function (t) {
+          var active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        panels.forEach(function (panel) {
+          panel.hidden = panel.getAttribute('data-stage-panel') !== target;
+        });
+      });
+    });
+  });
+
   /* ------------------------------------------------------------------
      4. Project filter pills (All / Public / Private)
      ------------------------------------------------------------------ */

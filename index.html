@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="paper">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Grayson Graham · Bend, Oregon</title>
-  <meta name="description" content="Grayson Graham, Bend, Oregon. Construction finance at Tennant Developments (TD2, NMLS 2273623), Chair of the Nutritional Therapy Association, President of the Central Oregon Builders Association, and builder of TD3, 3D Plan Set, NTAI, FireApproved, and The Bend Emblem.">
+  <meta name="description" content="Grayson Graham, Bend, Oregon. Real estate development, construction finance (TD2, NMLS 2273623), board leadership, and software engineering: TD3, 3D Plan Set, NTAI, FireApproved, and The Bend Emblem.">
   <meta name="author" content="Grayson Graham">
-  <meta name="theme-color" content="#223D72">
+  <meta name="theme-color" content="#162A52">
   <link rel="canonical" href="https://graysongraham.com/">
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Grayson Graham">
-  <meta property="og:description" content="Bend, Oregon. Construction finance at Tennant Developments, Chair of the Nutritional Therapy Association, President of the Central Oregon Builders Association, and software builder.">
+  <meta property="og:title" content="Grayson Graham · Bend, Oregon">
+  <meta property="og:description" content="Real estate development, construction finance, board leadership, and software engineering in Bend, Oregon.">
   <meta property="og:url" content="https://graysongraham.com/">
   <meta property="og:image" content="https://graysongraham.com/img/grayson.jpg">
   <meta property="og:image:alt" content="Grayson Graham">
@@ -19,13 +19,28 @@
   <meta property="profile:first_name" content="Grayson">
   <meta property="profile:last_name" content="Graham">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Grayson Graham">
-  <meta name="twitter:description" content="Bend, Oregon. Construction finance at Tennant Developments, Chair of the Nutritional Therapy Association, President of COBA, and software builder.">
+  <meta name="twitter:title" content="Grayson Graham · Bend, Oregon">
+  <meta name="twitter:description" content="Real estate development, construction finance, board leadership, and software engineering in Bend, Oregon.">
   <meta name="twitter:image" content="https://graysongraham.com/img/grayson.jpg">
   <meta name="twitter:site" content="@GRYSNGRHM">
   <meta name="twitter:creator" content="@GRYSNGRHM">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('gg-theme');
+        if (saved === 'blueprint' || saved === 'paper') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'blueprint');
+        }
+      } catch (e) {}
+    })();
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -53,13 +68,13 @@
         "name": "Grayson Graham",
         "url": "https://graysongraham.com/",
         "image": "https://graysongraham.com/img/grayson.jpg",
-        "description": "Construction finance and master-plan development at Tennant Developments, including TD3 and 3D Plan Set. Chair of the Nutritional Therapy Association. President of the Central Oregon Builders Association.",
+        "description": "Real estate development, construction finance, and software engineering in Bend, Oregon. Mortgage loan originator for TD2 (NMLS 2273623), Chair of the Nutritional Therapy Association, President of the Central Oregon Builders Association, and builder of TD3, 3D Plan Set, NTAI, FireApproved, and The Bend Emblem.",
         "jobTitle": [
           "Mortgage Loan Originator",
           "Chair, Nutritional Therapy Association",
           "President, Central Oregon Builders Association"
         ],
-        "worksFor": { "@type": "Organization", "name": "Tennant Developments" },
+        "worksFor": { "@type": "Organization", "name": "Tennant Developments", "url": "https://tennantdevelopments.com/" },
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Bend",
@@ -85,240 +100,565 @@
 <body>
   <a class="skip" href="#projects">Skip to content</a>
 
-  <div class="spread">
+  <div class="mobile-bar" role="banner">
+    <a class="mobile-brand" href="#top">Grayson Graham</a>
+    <div class="mobile-actions">
+      <button type="button" class="icon-btn" data-open-palette aria-label="Open quick jump palette">
+        <span class="mono">⌘K</span>
+      </button>
+      <button type="button" class="icon-btn" data-toggle-theme aria-label="Switch color theme">
+        <span class="theme-label mono">Blueprint</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="spread" id="top">
     <header class="context">
       <div class="context-inner">
-        <div class="identity">
-          <div class="portrait">
-            <span class="initial" aria-hidden="true">G</span>
-            <img src="img/grayson.jpg" width="280" height="280" alt="Grayson Graham">
+        <div class="rail-top">
+          <div class="identity">
+            <div class="portrait">
+              <span class="initial" aria-hidden="true">G</span>
+              <img src="img/grayson.jpg" width="280" height="280" alt="Grayson Graham">
+            </div>
+            <div class="byline">
+              <h1>Grayson Graham</h1>
+              <p class="place">Bend, Oregon · 44.06°N 121.31°W</p>
+            </div>
           </div>
-          <div class="byline">
-            <h1>Grayson Graham</h1>
-            <p class="place">Bend, Oregon</p>
+
+          <div class="rail-controls">
+            <button type="button" class="cmd-trigger" data-open-palette aria-label="Search projects, roles, and links">
+              <span class="cmd-trigger-text">Jump to project or role…</span>
+              <kbd class="kbd">⌘K</kbd>
+            </button>
+            <button type="button" class="theme-toggle" data-toggle-theme aria-label="Switch between Paper and Blueprint theme">
+              <span class="theme-dot" aria-hidden="true"></span>
+              <span class="theme-label">Blueprint</span>
+            </button>
           </div>
         </div>
 
-        <p class="lead">I work in construction finance and master-plan development at Tennant Developments (mortgage loan originator for TD2, NMLS&nbsp;2273623), chair the board of the Nutritional Therapy Association, and serve as president of the Central Oregon Builders Association.</p>
+        <p class="lead">I work in construction finance and master-plan development at <a href="https://tennantdevelopments.com/">Tennant Developments</a> (mortgage loan originator for TD2, <a href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/2273623">NMLS&nbsp;2273623</a>), chair the board of the <a href="https://www.nutritionaltherapy.com/about">Nutritional Therapy Association</a>, and serve as president of the <a href="https://coba.org/about-us">Central Oregon Builders Association</a>.</p>
 
         <section class="craft" aria-labelledby="craft-heading">
           <h2 id="craft-heading">How I build</h2>
-          <p>I write the software my work actually runs on. At Tennant that means TD3 for construction lending and 3D Plan Set for turning blueprint PDFs into navigable 3D models. For the Nutritional Therapy Association, I built NTAI, a cited study and staff assistant grounded in the school’s curriculum.</p>
-          <p>Outside day-to-day operations, I build small, focused web projects when something deserves a cleaner home: wildfire-hardening reference data, local Bend civic history, and our family genealogy.</p>
+          <p>I build the software my real estate and board work actually run on. At Tennant that means TD3 for construction lending and 3D Plan Set for turning blueprint PDFs into navigable 3D models. For the Nutritional Therapy Association, I built NTAI, a cited study and staff assistant grounded in the school’s curriculum.</p>
+          <p>Outside day-to-day operations, I ship focused web tools when a dataset or story deserves a cleaner home: wildfire-hardening evidence, local Bend civic history, and our family genealogy.</p>
         </section>
+
+        <nav class="rail-nav" aria-label="Page sections">
+          <a href="#projects" data-nav="projects"><span class="nav-idx">01</span> Projects <span class="nav-count">6</span></a>
+          <a href="#timeline" data-nav="timeline"><span class="nav-idx">02</span> Current Roles <span class="nav-count">9</span></a>
+          <a href="#earlier" data-nav="earlier"><span class="nav-idx">03</span> Earlier <span class="nav-count">7</span></a>
+        </nav>
 
         <ul class="meta">
           <li><a rel="me" href="https://x.com/GRYSNGRHM">@GRYSNGRHM</a></li>
           <li><a rel="me" href="https://www.linkedin.com/in/graysongraham">LinkedIn</a></li>
           <li><a rel="me" href="https://github.com/grysngrhm-tech">GitHub</a></li>
-          <li><a rel="me" href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/2273623">NMLS 2273623</a></li>
+          <li>
+            <button type="button" class="copy-chip" data-copy="2273623" title="Copy NMLS ID">
+              NMLS 2273623
+            </button>
+          </li>
         </ul>
       </div>
     </header>
 
     <main class="record">
       <div class="record-inner">
-        <section aria-labelledby="projects">
-          <h2 id="projects">Projects</h2>
+        <!-- 01 / PROJECTS -->
+        <section id="projects" class="record-section" aria-labelledby="projects-heading">
+          <div class="section-bar">
+            <h2 id="projects-heading"><span class="sec-idx">01</span> Selected Software &amp; Web Projects</h2>
+            <div class="filter-group" role="group" aria-label="Filter projects">
+              <button type="button" class="pill is-active" data-project-filter="all">All <span class="pill-n">6</span></button>
+              <button type="button" class="pill" data-project-filter="public">Public <span class="pill-n">2</span></button>
+              <button type="button" class="pill" data-project-filter="private">Private <span class="pill-n">4</span></button>
+            </div>
+          </div>
+
           <ul class="projects">
-            <li class="project">
+            <li class="project" data-access="private" data-search="TD3 construction lending finance Tennant Developments draws wires payoffs builder portal docs">
               <div class="project-head">
-                <h3 class="what">TD3</h3>
+                <div>
+                  <span class="project-kicker">Construction Finance</span>
+                  <h3 class="what">TD3</h3>
+                </div>
                 <span class="badge">Private</span>
               </div>
-              <p class="role">Lender-side construction-loan platform built for Tennant Developments. Tracks origination, budgets, draws, wire batches, payoffs, and a builder portal in one auditable system.</p>
-              <p class="project-links">
-                <a href="https://td3.tennantdevelopments.com">Sign in <span aria-hidden="true">↗</span></a>
-                <a href="https://github.com/grysngrhm-tech/TD3-docs">Documentation <span aria-hidden="true">↗</span></a>
-              </p>
+              <p class="role">Lender-side construction-loan platform built for Tennant Developments. Replaces spreadsheets and email threads with one auditable system covering origination, standardized budgets, AI invoice matching, draw inspections, wire batches, payoffs, and a permission-scoped builder portal.</p>
+              <div class="project-foot">
+                <p class="project-links">
+                  <a class="link-primary" href="https://td3.tennantdevelopments.com">Sign in <span aria-hidden="true">↗</span></a>
+                  <a href="https://github.com/grysngrhm-tech/TD3-docs">Documentation <span aria-hidden="true">↗</span></a>
+                </p>
+              </div>
             </li>
 
-            <li class="project">
+            <li class="project" data-access="private" data-search="3D Plan Set Print Shop Plans architectural review blueprint PDF CAD 3D model construction">
               <div class="project-head">
-                <h3 class="what">3D Plan Set</h3>
+                <div>
+                  <span class="project-kicker">3D Blueprints · ARC</span>
+                  <h3 class="what">3D Plan Set</h3>
+                </div>
                 <span class="badge">Private</span>
               </div>
-              <p class="role">Turns multi-page construction plan PDFs into linked, measurable 3D models with sheet overlays, schedules, and revision comparisons for architectural review, builders, and loan inspections.</p>
-              <p class="project-links">
-                <a href="https://plans.tennantdevelopments.com">Sign in <span aria-hidden="true">↗</span></a>
-              </p>
+              <p class="role">Converts multi-page vector construction plan PDFs into linked, measurable 3D models with sheet overlays, window and door schedules, and automated revision comparisons. Built for Discovery West ARC reviewers, homebuilders, and construction-loan field inspections.</p>
+              <div class="project-foot">
+                <p class="project-links">
+                  <a class="link-primary" href="https://plans.tennantdevelopments.com">Sign in <span aria-hidden="true">↗</span></a>
+                </p>
+              </div>
             </li>
 
-            <li class="project">
+            <li class="project" data-access="private" data-search="NTAI Nutritional Therapy Association RAG curriculum AI study staff assistant plugins Claude">
               <div class="project-head">
-                <h3 class="what">NTAI</h3>
+                <div>
+                  <span class="project-kicker">AI Knowledge · Education</span>
+                  <h3 class="what">NTAI</h3>
+                </div>
                 <span class="badge">Private</span>
               </div>
-              <p class="role">Cited AI study and staff assistant for the Nutritional Therapy Association, built over the school’s curriculum and delivered through NTA Connect and AI app plugins.</p>
-              <p class="project-links">
-                <a href="https://github.com/grysngrhm-tech/NTAI-Plugins">Plugins &amp; docs <span aria-hidden="true">↗</span></a>
-              </p>
+              <p class="role">Cited AI study and staff assistant for the Nutritional Therapy Association, built over the school’s curriculum so students, instructors, and staff get verified answers with source citations inside NTA Connect and AI app plugins.</p>
+              <div class="project-foot">
+                <p class="project-links">
+                  <a class="link-primary" href="https://github.com/grysngrhm-tech/NTAI-Plugins">Plugins &amp; docs <span aria-hidden="true">↗</span></a>
+                </p>
+              </div>
             </li>
 
-            <li class="project">
+            <li class="project" data-access="public" data-search="FireApproved wildfire home hardening materials plants evidence directory open data WUI">
               <div class="project-head">
-                <h3 class="what">FireApproved</h3>
+                <div>
+                  <span class="project-kicker">Wildfire Evidence · Open Data</span>
+                  <h3 class="what">FireApproved</h3>
+                </div>
                 <span class="badge badge-public">Public</span>
               </div>
-              <p class="role">Evidence directory for wildfire home-hardening, linking every listed material and plant flammability record directly to its underlying source document.</p>
-              <p class="project-links">
-                <a href="https://fireapproved.com">fireapproved.com <span aria-hidden="true">↗</span></a>
-                <a href="https://github.com/grysngrhm-tech/fireapproved-data">Open data <span aria-hidden="true">↗</span></a>
-              </p>
+              <p class="role">Citation directory for wildfire-resistant construction and landscaping across 3,800+ plant records and hundreds of listed building materials. Issues no ratings of its own; every claim and status links directly to its underlying source document.</p>
+              <div class="project-foot">
+                <p class="project-links">
+                  <a class="link-primary" href="https://fireapproved.com">fireapproved.com <span aria-hidden="true">↗</span></a>
+                  <a href="https://github.com/grysngrhm-tech/fireapproved-data">Open data <span aria-hidden="true">↗</span></a>
+                </p>
+              </div>
             </li>
 
-            <li class="project">
+            <li class="project" data-access="public" data-search="The Bend Emblem civic archive history vector open source 1912 1913 Bend Oregon">
               <div class="project-head">
-                <h3 class="what">The Bend Emblem</h3>
+                <div>
+                  <span class="project-kicker">Civic Archive · Open Source</span>
+                  <h3 class="what">The Bend Emblem</h3>
+                </div>
                 <span class="badge badge-public">Public</span>
               </div>
-              <p class="role">Digital archive and open-source vector kit reviving Bend’s historic 1912–1913 civic emblem, free for anyone to download and use.</p>
-              <p class="project-links">
-                <a href="https://bendemblem.com">bendemblem.com <span aria-hidden="true">↗</span></a>
-                <a href="https://github.com/grysngrhm-tech/bend-emblem">Vector files <span aria-hidden="true">↗</span></a>
-              </p>
+              <p class="role">Digital museum and open-source vector package reviving Bend’s historic 1912–1913 civic emblem, complete with archival context and production-ready masters free for anyone to download, print, or machine.</p>
+              <div class="project-foot">
+                <p class="project-links">
+                  <a class="link-primary" href="https://bendemblem.com">bendemblem.com <span aria-hidden="true">↗</span></a>
+                  <a href="https://github.com/grysngrhm-tech/bend-emblem">Vector files <span aria-hidden="true">↗</span></a>
+                </p>
+              </div>
             </li>
 
-            <li class="project">
+            <li class="project" data-access="private" data-search="Family Tree genealogy wheel encrypted Cloudflare Pages heirloom books">
               <div class="project-head">
-                <h3 class="what">Family Tree</h3>
+                <div>
+                  <span class="project-kicker">Genealogy · Client-Side Crypto</span>
+                  <h3 class="what">Family Tree</h3>
+                </div>
                 <span class="badge">Private</span>
               </div>
-              <p class="role">Interactive, source-cited genealogy wheel with client-side encryption, branch-level access, and matching printable heirloom books.</p>
-              <p class="project-links">
-                <a href="https://family.graysongraham.com">Sign in <span aria-hidden="true">↗</span></a>
-              </p>
+              <p class="role">Interactive, source-cited genealogy wheel backed by PBKDF2 and AES-256-GCM client-side encryption, branch-specific QR access, and an automated pipeline that typesets matching printable heirloom books and posters.</p>
+              <div class="project-foot">
+                <p class="project-links">
+                  <a class="link-primary" href="https://family.graysongraham.com">Sign in <span aria-hidden="true">↗</span></a>
+                </p>
+              </div>
             </li>
           </ul>
         </section>
 
-        <section aria-labelledby="current">
-          <h2 id="current">Current</h2>
-          <ol class="timeline">
-            <li>
-              <time class="when">Starting 2027</time>
+        <!-- 02 / CAREER SPAN + CURRENT ROLES -->
+        <section id="timeline" class="record-section" aria-labelledby="current-heading">
+          <div class="section-bar">
+            <h2 id="current-heading"><span class="sec-idx">02</span> Current Roles &amp; Governance</h2>
+            <div class="filter-group" role="group" aria-label="Filter timeline by category">
+              <button type="button" class="pill is-active" data-role-filter="all">All <span class="pill-n">16</span></button>
+              <button type="button" class="pill" data-role-filter="real-estate">Real Estate <span class="pill-n">5</span></button>
+              <button type="button" class="pill" data-role-filter="boards">Boards <span class="pill-n">3</span></button>
+              <button type="button" class="pill" data-role-filter="hoa-arc">HOA &amp; ARC <span class="pill-n">8</span></button>
+            </div>
+          </div>
+
+          <!-- Interactive 15-Year Tenure Ruler -->
+          <div class="span-card" aria-label="Career tenure overview from 2012 to 2027">
+            <div class="span-header">
+              <span class="span-title">Tenure Map · 2012–2027</span>
+              <span class="span-hint">Click any track to jump</span>
+            </div>
+            <div class="span-grid" role="list">
+              <button type="button" class="span-row" data-jump="role-ffah" data-category="boards">
+                <span class="span-name">FFAH Board</span>
+                <span class="span-track"><span class="span-bar is-upcoming" style="left:93.75%;width:6.25%"></span></span>
+                <span class="span-yrs">2027</span>
+              </button>
+              <button type="button" class="span-row" data-jump="role-coba" data-category="boards">
+                <span class="span-name">COBA Board &amp; President</span>
+                <span class="span-track"><span class="span-bar is-active" style="left:68.75%;width:31.25%"></span></span>
+                <span class="span-yrs">2023–Now</span>
+              </button>
+              <button type="button" class="span-row" data-jump="role-nta" data-category="boards">
+                <span class="span-name">NTA Board &amp; Chair</span>
+                <span class="span-track"><span class="span-bar is-active" style="left:50%;width:50%"></span></span>
+                <span class="span-yrs">2020–Now</span>
+              </button>
+              <button type="button" class="span-row" data-jump="role-tennant" data-category="real-estate">
+                <span class="span-name">Tennant Developments</span>
+                <span class="span-track"><span class="span-bar is-active" style="left:31.25%;width:68.75%"></span></span>
+                <span class="span-yrs">2017–Now</span>
+              </button>
+              <button type="button" class="span-row" data-jump="role-dw-arc" data-category="hoa-arc">
+                <span class="span-name">Discovery West ARC &amp; HOA</span>
+                <span class="span-track"><span class="span-bar is-active" style="left:37.5%;width:62.5%"></span></span>
+                <span class="span-yrs">2018–Now</span>
+              </button>
+              <button type="button" class="span-row" data-jump="role-nwx-cca" data-category="hoa-arc">
+                <span class="span-name">NorthWest Crossing ARC &amp; CCA</span>
+                <span class="span-track"><span class="span-bar is-active" style="left:25%;width:75%"></span></span>
+                <span class="span-yrs">2016–Now</span>
+              </button>
+              <button type="button" class="span-row" data-jump="role-gms" data-category="real-estate">
+                <span class="span-name">GMS Holdings</span>
+                <span class="span-track"><span class="span-bar is-active" style="left:43.75%;width:56.25%"></span></span>
+                <span class="span-yrs">2019–Now</span>
+              </button>
+              <button type="button" class="span-row" data-jump="role-gfi" data-category="real-estate">
+                <span class="span-name">Graham Family Investments</span>
+                <span class="span-track"><span class="span-bar is-active" style="left:0%;width:100%"></span></span>
+                <span class="span-yrs">2012–Now</span>
+              </button>
+            </div>
+            <div class="span-axis" aria-hidden="true">
+              <span>2012</span>
+              <span>2016</span>
+              <span>2020</span>
+              <span>2024</span>
+              <span>2027</span>
+            </div>
+          </div>
+
+          <ol class="timeline" id="current-list">
+            <li id="role-ffah" data-category="boards">
+              <div class="when-col">
+                <time class="when">Starting 2027</time>
+                <span class="cat-tag">Boards</span>
+              </div>
               <div class="entry">
-                <h3 class="what">Foundation for Affordable Housing</h3>
-                <p class="role">Board of Directors. Nonprofit affordable-housing developer and operator.</p>
+                <div class="entry-head">
+                  <h3 class="what">Foundation for Affordable Housing</h3>
+                  <span class="title-tag">Board of Directors</span>
+                </div>
+                <p class="role">Joining the board of directors for the Foundation for Affordable Housing, a 501(c)(3) public-benefit nonprofit that develops, acquires, and preserves affordable family and senior housing communities across more than a dozen states in partnership with public agencies and private developers. I bring construction-finance, development, and operational automation experience to the board.</p>
+                <p class="entry-links">
+                  <a href="https://www.ffah.org/executive-board/">Executive Board <span aria-hidden="true">↗</span></a>
+                  <a href="https://www.ffah.org/who-we-are/">Who We Are <span aria-hidden="true">↗</span></a>
+                  <a href="https://www.ffah.org/communities/">Communities <span aria-hidden="true">↗</span></a>
+                </p>
               </div>
             </li>
-            <li>
-              <time class="when">2026–Present</time>
+
+            <li id="role-coba" data-category="boards">
+              <div class="when-col">
+                <time class="when">2026–Present</time>
+                <span class="cat-tag">Boards</span>
+              </div>
               <div class="entry">
-                <h3 class="what">Central Oregon Builders Association</h3>
-                <p class="role">President. Board member since 2023; second vice president in 2024 and vice president in 2025. Industry voice for Central Oregon builders.</p>
+                <div class="entry-head">
+                  <h3 class="what">Central Oregon Builders Association</h3>
+                  <span class="title-tag">President · Board since 2023</span>
+                </div>
+                <p class="role">Elected president for 2026 after serving on the board since 2023, as second vice president in 2024, and as vice president in 2025. I chair the executive committee and represent Central Oregon homebuilders, developers, and trade contractors on regional housing policy, permitting, education, and industry advocacy.</p>
+                <p class="entry-links">
+                  <a href="https://coba.org/about-us">Mission &amp; Board <span aria-hidden="true">↗</span></a>
+                  <a href="https://coba.org/">coba.org <span aria-hidden="true">↗</span></a>
+                </p>
               </div>
             </li>
-            <li>
-              <time class="when">2024–Present</time>
+
+            <li id="role-nta" data-category="boards">
+              <div class="when-col">
+                <time class="when">2024–Present</time>
+                <span class="cat-tag">Boards</span>
+              </div>
               <div class="entry">
-                <h3 class="what">Nutritional Therapy Association</h3>
-                <p class="role">Chair, Board of Directors. Board member since 2020; chair since November 2024. Governance of the association and creator of NTAI.</p>
+                <div class="entry-head">
+                  <h3 class="what">Nutritional Therapy Association</h3>
+                  <span class="title-tag">Chair, Board of Directors · Board since 2020</span>
+                </div>
+                <p class="role">Chair of the board since November 2024 after four years as a director, guiding strategy and governance for the holistic nutrition school certifying Nutritional Therapy Practitioners. Alongside board oversight, I designed and built NTAI to surface cited answers across the school’s curriculum for students, instructors, and staff.</p>
+                <p class="entry-links">
+                  <a href="https://www.nutritionaltherapy.com/about">About NTA <span aria-hidden="true">↗</span></a>
+                  <a href="https://github.com/grysngrhm-tech/NTAI-Plugins">NTAI Plugins <span aria-hidden="true">↗</span></a>
+                </p>
               </div>
             </li>
-            <li>
-              <time class="when">2017–Present</time>
+
+            <li id="role-tennant" data-category="real-estate">
+              <div class="when-col">
+                <time class="when">2017–Present</time>
+                <span class="cat-tag">Real Estate</span>
+              </div>
               <div class="entry">
-                <h3 class="what">Tennant Developments</h3>
-                <p class="role">Construction finance, master-plan communities, and HOA / ARC work. Mortgage loan originator for TD2, <a href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/2273623">NMLS 2273623</a>. Built and maintain TD3 and 3D Plan Set.</p>
+                <div class="entry-head">
+                  <h3 class="what">Tennant Developments</h3>
+                  <span class="title-tag">Construction Finance &amp; Development · MLO</span>
+                </div>
+                <p class="role">Lead construction finance, lot sales, and community governance across Tennant Developments’ Central Oregon portfolio, including master-planned communities such as Discovery West and NorthWest Crossing. As the sponsored mortgage loan originator for TD2 (NMLS 2273623), I underwrite and service builder construction loans while building in-house software like TD3 and 3D Plan Set.</p>
+                <p class="entry-links">
+                  <a href="https://tennantdevelopments.com/">tennantdevelopments.com <span aria-hidden="true">↗</span></a>
+                  <a href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/2273623">NMLS 2273623 <span aria-hidden="true">↗</span></a>
+                  <a href="https://discoverywestbend.com/about-the-developer/">Discovery West Developer <span aria-hidden="true">↗</span></a>
+                </p>
               </div>
             </li>
-            <li>
-              <time class="when">2018–Present</time>
+
+            <li id="role-dw-arc" data-category="hoa-arc">
+              <div class="when-col">
+                <time class="when">2018–Present</time>
+                <span class="cat-tag">HOA &amp; ARC</span>
+              </div>
               <div class="entry">
-                <h3 class="what">Discovery West Architectural Review Committee</h3>
+                <div class="entry-head">
+                  <h3 class="what">Discovery West Architectural Review Committee</h3>
+                  <span class="title-tag">Committee Member</span>
+                </div>
+                <p class="role">Appointed by the declarant to review residential, multi-family, and commercial architectural submittals across Bend’s 245-acre Discovery West master-planned neighborhood. The committee enforces community design guidelines, mandatory Earth Advantage sustainability standards, and Firewise USA wildfire-resilient site and material requirements from preliminary concept through final approval.</p>
+                <p class="entry-links">
+                  <a href="https://discoverywestbend.com/design-guidelines/">Design Guidelines <span aria-hidden="true">↗</span></a>
+                  <a href="https://discoverywestbend.com/community/firewise-usa/">Firewise USA <span aria-hidden="true">↗</span></a>
+                </p>
               </div>
             </li>
-            <li>
-              <time class="when">2019–Present</time>
+
+            <li id="role-dw-hoa" data-category="hoa-arc">
+              <div class="when-col">
+                <time class="when">2019–Present</time>
+                <span class="cat-tag">HOA &amp; ARC</span>
+              </div>
               <div class="entry">
-                <h3 class="what">Discovery West Homeowners Association</h3>
-                <p class="role">Board</p>
+                <div class="entry-head">
+                  <h3 class="what">Discovery West Homeowners Association</h3>
+                  <span class="title-tag">Board of Directors</span>
+                </div>
+                <p class="role">Founding declarant-appointed director helping establish governance, budgets, common-area stewardship, and neighborhood wildfire-mitigation programs for the Discovery West Owners Association (DWOA). The community encompasses custom estate lots, single-family homes, cottages, townhomes, and mixed-use commercial spaces on Bend’s west side.</p>
+                <p class="entry-links">
+                  <a href="https://discoverywestbend.com/community/hoa/">Discovery West HOA <span aria-hidden="true">↗</span></a>
+                  <a href="https://engage.goenumerate.com/s/discoverywest/">DWOA Portal <span aria-hidden="true">↗</span></a>
+                </p>
               </div>
             </li>
-            <li>
-              <time class="when">2019–Present</time>
+
+            <li id="role-nwx-cca" data-category="hoa-arc">
+              <div class="when-col">
+                <time class="when">2019–Present</time>
+                <span class="cat-tag">HOA &amp; ARC</span>
+              </div>
               <div class="entry">
-                <h3 class="what">NorthWest Crossing Community Center Association</h3>
-                <p class="role">Board</p>
+                <div class="entry-head">
+                  <h3 class="what">NorthWest Crossing Community Center Association</h3>
+                  <span class="title-tag">Board of Directors</span>
+                </div>
+                <p class="role">Board member representing commercial property owners in the walkable mixed-use core of NorthWest Crossing, a ~1,000-home Bend master-planned community. The association oversees shared district maintenance, pedestrian streetscape care, sidewalk snow removal, and commercial center standards.</p>
+                <p class="entry-links">
+                  <a href="https://www.northwestcrossing.com/neighborhood-resources">Neighborhood Resources <span aria-hidden="true">↗</span></a>
+                  <a href="https://www.northwestcrossing.com/nwx-history">NorthWest Crossing <span aria-hidden="true">↗</span></a>
+                </p>
               </div>
             </li>
-            <li>
-              <time class="when">2019–Present</time>
+
+            <li id="role-gms" data-category="real-estate">
+              <div class="when-col">
+                <time class="when">2019–Present</time>
+                <span class="cat-tag">Real Estate</span>
+              </div>
               <div class="entry">
-                <h3 class="what">GMS Holdings</h3>
-                <p class="role">Managing member. A three-family holding company.</p>
+                <div class="entry-head">
+                  <h3 class="what">GMS Holdings</h3>
+                  <span class="title-tag">Managing Member</span>
+                </div>
+                <p class="role">Managing member of a three-family private holding company allocating capital across new-construction residential real estate, private lending, commercial land, and operating partnerships. I handle deal sourcing, underwriting, entity administration, and portfolio reporting for the member families.</p>
               </div>
             </li>
-            <li>
-              <time class="when">2012–Present</time>
+
+            <li id="role-gfi" data-category="real-estate">
+              <div class="when-col">
+                <time class="when">2012–Present</time>
+                <span class="cat-tag">Real Estate</span>
+              </div>
               <div class="entry">
-                <h3 class="what">Graham Family Investments</h3>
-                <p class="role">Manager</p>
+                <div class="entry-head">
+                  <h3 class="what">Graham Family Investments</h3>
+                  <span class="title-tag">Manager</span>
+                </div>
+                <p class="role">Manage my family’s real-estate investment portfolio across residential new construction, multifamily partnerships, and tax-deferred 1031 exchanges in the Pacific Northwest. Work spans acquisition diligence, construction oversight, refinancing, and multi-generational asset stewardship.</p>
               </div>
             </li>
           </ol>
         </section>
 
-        <section class="earlier" aria-labelledby="earlier">
-          <h2 id="earlier">Earlier</h2>
-          <ol class="timeline">
-            <li>
-              <time class="when">2021–2023</time>
+        <!-- 03 / EARLIER -->
+        <section id="earlier" class="record-section earlier" aria-labelledby="earlier-heading">
+          <div class="section-bar">
+            <h2 id="earlier-heading"><span class="sec-idx">03</span> Earlier Roles</h2>
+          </div>
+
+          <ol class="timeline" id="earlier-list">
+            <li id="role-campfire" data-category="real-estate">
+              <div class="when-col">
+                <time class="when">2021–2023</time>
+                <span class="cat-tag">Real Estate</span>
+              </div>
               <div class="entry">
-                <h3 class="what">Campfire Real Estate</h3>
-                <p class="note">Closed. 50/50 with Alex McIvor. Portfolio sold, entity closed.</p>
+                <div class="entry-head">
+                  <h3 class="what">Campfire Real Estate</h3>
+                  <span class="title-tag">Co-Founder &amp; Managing Partner</span>
+                </div>
+                <p class="role">Fifty-fifty real-estate partnership acquiring, rehabilitating, leasing, and refinancing distressed single-family and small multi-family properties in greater Indianapolis using the BRRRR strategy. Scaled a cash-flowing rental portfolio from duplexes through an eight-unit apartment building before selling the assets and winding down the entity.</p>
               </div>
             </li>
-            <li>
-              <time class="when">2020–2022</time>
+
+            <li id="role-crv" data-category="hoa-arc">
+              <div class="when-col">
+                <time class="when">2020–2022</time>
+                <span class="cat-tag">HOA &amp; ARC</span>
+              </div>
               <div class="entry">
-                <h3 class="what">Canyon Rim Village HOA</h3>
-                <p class="role">President and declarant representative</p>
+                <div class="entry-head">
+                  <h3 class="what">Canyon Rim Village HOA</h3>
+                  <span class="title-tag">President &amp; Declarant Representative</span>
+                </div>
+                <p class="role">Served as HOA president representing the declarant for Canyon Rim Village, a neo-traditional, alley-loaded subdivision overlooking Redmond’s Dry Canyon. Stabilized budgets, vendor operations, and CC&amp;R administration to complete a smooth governance transition from the developer to the homeowners.</p>
+                <p class="entry-links">
+                  <a href="https://tennantdevelopments.com/">Tennant Developments <span aria-hidden="true">↗</span></a>
+                </p>
               </div>
             </li>
-            <li>
-              <time class="when">2016–2021</time>
+
+            <li id="role-nwx-arc" data-category="hoa-arc">
+              <div class="when-col">
+                <time class="when">2016–2021</time>
+                <span class="cat-tag">HOA &amp; ARC</span>
+              </div>
               <div class="entry">
-                <h3 class="what">NorthWest Crossing Architectural Review Committee</h3>
+                <div class="entry-head">
+                  <h3 class="what">NorthWest Crossing Architectural Review Committee</h3>
+                  <span class="title-tag">Committee Member</span>
+                </div>
+                <p class="role">Reviewed new residential construction, exterior remodels, and landscaping submittals across Bend’s ~1,000-home NorthWest Crossing neighborhood. Collaborated with architects, builders, and homeowners to maintain architectural quality, streetscape proportions, and design-guideline compliance through final build-out.</p>
+                <p class="entry-links">
+                  <a href="https://www.northwestcrossing.com/governing-documents">ARC Governing Documents <span aria-hidden="true">↗</span></a>
+                  <a href="https://www.northwestcrossing.com/">NWX ARC <span aria-hidden="true">↗</span></a>
+                </p>
               </div>
             </li>
-            <li>
-              <time class="when">2012–2021</time>
+
+            <li id="role-personal" data-category="real-estate">
+              <div class="when-col">
+                <time class="when">2012–2021</time>
+                <span class="cat-tag">Real Estate</span>
+              </div>
               <div class="entry">
-                <h3 class="what">Personal residential</h3>
-                <p class="note">West Coast homes: Felspar, Shields, Discovery Park, Hunters Circle, Blodgett.</p>
+                <div class="entry-head">
+                  <h3 class="what">Personal Residential Portfolio</h3>
+                  <span class="title-tag">Owner-Operator</span>
+                </div>
+                <p class="role">Purchased, built, managed, and sold six residential properties across San Diego and Bend, spanning condominiums, duplexes, and ground-up single-family new construction. Structured each cycle around hands-on construction oversight, 1031 exchanges, and tax-efficient capital reinvestment.</p>
               </div>
             </li>
-            <li>
-              <time class="when">2018–2020</time>
+
+            <li id="role-northpointe" data-category="hoa-arc">
+              <div class="when-col">
+                <time class="when">2018–2020</time>
+                <span class="cat-tag">HOA &amp; ARC</span>
+              </div>
               <div class="entry">
-                <h3 class="what">NorthPointe HOA</h3>
-                <p class="role">President</p>
+                <div class="entry-head">
+                  <h3 class="what">NorthPointe HOA</h3>
+                  <span class="title-tag">HOA President</span>
+                </div>
+                <p class="role">Elected president of the homeowners association board for NorthPointe, a ~250-home Bend neighborhood, during a rapid phase of residential expansion. Guided reserve planning, operating budgets, and consistent board governance to bring the association onto a stable long-term footing.</p>
               </div>
             </li>
-            <li>
-              <time class="when">2017–2019</time>
+
+            <li id="role-valleyview" data-category="hoa-arc">
+              <div class="when-col">
+                <time class="when">2017–2019</time>
+                <span class="cat-tag">HOA &amp; ARC</span>
+              </div>
               <div class="entry">
-                <h3 class="what">ValleyView HOA</h3>
-                <p class="role">Board</p>
+                <div class="entry-head">
+                  <h3 class="what">ValleyView HOA</h3>
+                  <span class="title-tag">Board of Directors</span>
+                </div>
+                <p class="role">Represented Tennant Developments on the homeowners association board for ValleyView, a ~200-home subdivision in Redmond, during active lot sales and homebuilder construction. Coordinated developer-phase neighborhood standards and homeowner communications.</p>
               </div>
             </li>
-            <li>
-              <time class="when">2014–2016</time>
+
+            <li id="role-felspar" data-category="hoa-arc">
+              <div class="when-col">
+                <time class="when">2014–2016</time>
+                <span class="cat-tag">HOA &amp; ARC</span>
+              </div>
               <div class="entry">
-                <h3 class="what">Felspar Park HOA</h3>
-                <p class="role">Board</p>
+                <div class="entry-head">
+                  <h3 class="what">Felspar Park HOA</h3>
+                  <span class="title-tag">Board of Directors</span>
+                </div>
+                <p class="role">Served on the volunteer board of an eight-unit condominium association in Pacific Beach, San Diego. Operated entirely without third-party HOA management, handling capital maintenance, insurance, reserve funding, and day-to-day owner governance directly.</p>
               </div>
             </li>
           </ol>
         </section>
 
         <footer>
-          <p>Bend, Oregon. <a rel="me" href="https://x.com/GRYSNGRHM">@GRYSNGRHM</a> · <a rel="me" href="https://www.linkedin.com/in/graysongraham">LinkedIn</a> · <a rel="me" href="https://github.com/grysngrhm-tech">GitHub</a> · <a rel="me" href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/2273623">NMLS 2273623</a></p>
+          <div class="footer-row">
+            <p>Grayson Graham · Bend, Oregon</p>
+            <p class="footer-links">
+              <a rel="me" href="https://x.com/GRYSNGRHM">@GRYSNGRHM</a>
+              <a rel="me" href="https://www.linkedin.com/in/graysongraham">LinkedIn</a>
+              <a rel="me" href="https://github.com/grysngrhm-tech">GitHub</a>
+              <a rel="me" href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/2273623">NMLS 2273623</a>
+            </p>
+          </div>
+          <p class="footer-note">Zero frameworks, zero trackers. Press <kbd class="kbd kbd-inline">⌘K</kbd> anytime to search or switch themes.</p>
         </footer>
       </div>
     </main>
   </div>
+
+  <!-- Command Palette -->
+  <div class="palette-backdrop" id="palette" hidden>
+    <div class="palette" role="dialog" aria-modal="true" aria-labelledby="palette-title">
+      <div class="palette-top">
+        <span class="palette-prompt mono" aria-hidden="true">&gt;</span>
+        <input type="text" id="palette-input" class="palette-input" placeholder="Search projects, roles, links, or commands…" autocomplete="off" spellcheck="false" aria-label="Search projects, roles, links, or commands">
+        <kbd class="kbd">ESC</kbd>
+      </div>
+      <div id="palette-title" class="sr-only">Quick jump command palette</div>
+      <ul class="palette-list" id="palette-list" role="listbox"></ul>
+      <div class="palette-foot">
+        <span><kbd class="kbd kbd-sm">↑</kbd> <kbd class="kbd kbd-sm">↓</kbd> navigate</span>
+        <span><kbd class="kbd kbd-sm">↵</kbd> open</span>
+        <span><kbd class="kbd kbd-sm">ESC</kbd> close</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" defer></script>
 </body>
 </html>

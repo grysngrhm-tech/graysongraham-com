@@ -1,23 +1,20 @@
 # graysongraham.com
 
-Static v1 of the personal site. Speed is the point.
-
-Live DNS is still the old WordPress on Bluehost until Grayson cuts over. This repo is not pointed at the apex domain yet. Do not cut over DNS.
+Static personal site for Grayson Graham, hosted on GitHub Pages. No build step, no analytics, no trackers.
 
 ## Preview locally
-
-No build step. From this directory:
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Then open http://127.0.0.1:8080/
+Then open http://127.0.0.1:8080/ or open `index.html` directly in a browser.
 
-Or open `index.html` directly in a browser.
+## Deployment
+
+Served directly from `main` via GitHub Pages.
 
 ## Do not
 
-- Do not point graysongraham.com here until cutover is explicit.
-- Do not add analytics, chat, or WordPress.
-- Do not copy vault notes onto this page.
+- Do not add analytics, chat widgets, or WordPress.
+- Do not copy private vault notes or family-tree personal data onto this page.

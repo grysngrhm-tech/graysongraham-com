@@ -2,4 +2,8 @@
 
 > Personal site for Grayson Graham, Bend, Oregon.
 
-- [Home](https://graysongraham.com/): Construction finance at Tennant Developments, including TD3, the lender-side construction-loan platform. Mortgage loan originator for TD2, NMLS 2273623. Chair of the Nutritional Therapy Association. President of the Central Oregon Builders Association.
+- [Home](https://graysongraham.com/): Construction finance and master-plan development at Tennant Developments (TD2 mortgage loan originator, NMLS 2273623). Chair of the Nutritional Therapy Association. President of the Central Oregon Builders Association. Incoming board member, Foundation for Affordable Housing (2027).
+- [TD3 Documentation](https://github.com/grysngrhm-tech/TD3-docs): Architecture and overview for TD3, the lender-side construction-loan platform.
+- [NTAI Plugins](https://github.com/grysngrhm-tech/NTAI-Plugins): Plugins and documentation for NTAI, the Nutritional Therapy Association's curriculum assistant.
+- [FireApproved](https://fireapproved.com): Wildfire home-hardening evidence directory ([open data](https://github.com/grysngrhm-tech/fireapproved-data)).
+- [The Bend Emblem](https://bendemblem.com): Digital archive and open-source vector kit for Bend's historic civic emblem ([vector files](https://github.com/grysngrhm-tech/bend-emblem)).

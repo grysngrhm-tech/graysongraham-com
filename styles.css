@@ -1,6 +1,7 @@
 :root {
   --navy: #223D72;
   --navy-deep: #1a2f58;
+  --navy-tint: rgba(34, 61, 114, 0.08);
   --paper: #f6f1e8;
   --ink: #1b1a17;
   --muted: #5c574e;
@@ -210,9 +211,105 @@ h1 {
 }
 
 .record section + section {
-  margin-top: 2.4rem;
+  margin-top: 2.5rem;
 }
 
+/* Projects grid */
+.projects {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  padding: 0.95rem 0 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.project:last-child {
+  border-bottom: 0;
+}
+
+.project-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.badge {
+  font-size: 0.64rem;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 0.08rem 0.42rem 0.12rem;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+
+.badge-public {
+  color: var(--navy);
+  background: var(--navy-tint);
+  border-color: rgba(34, 61, 114, 0.22);
+}
+
+.project .role {
+  margin-top: 0.34rem;
+  font-size: 0.87rem;
+  line-height: 1.54;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  margin: 0.62rem 0 0;
+  padding-top: 0.1rem;
+  font-size: 0.82rem;
+}
+
+.project-links a {
+  text-decoration-color: rgba(34, 61, 114, 0.38);
+  white-space: nowrap;
+}
+
+.project-links a:hover {
+  text-decoration-color: var(--navy-deep);
+}
+
+.project-links span {
+  font-size: 0.78em;
+  opacity: 0.72;
+}
+
+@media (min-width: 600px) {
+  .projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+
+  .project {
+    padding: 1.05rem 0 1.1rem;
+  }
+
+  .project:nth-last-child(-n+2) {
+    border-bottom: 0;
+  }
+
+  .project-links {
+    margin-top: auto;
+    padding-top: 0.65rem;
+  }
+}
+
+/* Timeline */
 .timeline {
   margin: 0;
   padding: 0;
@@ -343,7 +440,7 @@ footer p { margin: 0; }
   }
 
   .record-inner {
-    max-width: 44rem;
+    max-width: 46rem;
     padding: 2.6rem 3.1rem 4.5rem 2.8rem;
   }
 

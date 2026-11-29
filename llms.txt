@@ -9,3 +9,4 @@
 - [FireApproved](https://fireapproved.com): Wildfire home-hardening evidence directory ([open data](https://github.com/grysngrhm-tech/fireapproved-data)).
 - [The Bend Emblem](https://bendemblem.com): Digital archive and open-source vector kit for Bend's historic civic emblem ([vector files](https://github.com/grysngrhm-tech/bend-emblem)).
 - [Family Tree](https://family.graysongraham.com): Encrypted interactive genealogy wheel.
+- [LZYRVR — Lazy River Glamp-House](https://lzyrvr.com): Custom biophilic A-frame retreat near Sunriver, Oregon ([Western Home Journal feature](https://westernhomejournal.com/bend-oregon/lazy-river-glamp-house-bd-spring-25/)).

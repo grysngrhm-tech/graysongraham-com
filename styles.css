@@ -984,13 +984,10 @@ h1 {
 .il-surface { fill: var(--surface); }
 .il-dot { fill: var(--accent); }
 .il-dot-hot { fill: var(--signal); }
-.il-ink { stroke: var(--ink); stroke-width: 3.2; }
-.il-word {
-  fill: var(--ink);
-  font-family: var(--serif);
-  font-size: 30px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+
+.dg-emblem-mark {
+  max-width: 9.5rem;
+  color: var(--ink);
 }
 
 /* Connector: vertical by default; horizontal inside wide rows */

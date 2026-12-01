@@ -1,72 +1,27 @@
 (function () {
   'use strict';
 
-  var docEl = document.documentElement;
-  var toastEl = document.getElementById('toast');
-  var toastTimer = null;
-
-  function showToast(msg) {
-    if (!toastEl) return;
-    toastEl.textContent = msg;
-    toastEl.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () {
-      toastEl.hidden = true;
-    }, 2200);
-  }
-
   /* ------------------------------------------------------------------
-     1. Paper / Blueprint theme toggle
+     1. Project showcase expansion
      ------------------------------------------------------------------ */
-  function syncThemeUI() {
-    var theme = docEl.getAttribute('data-theme') || 'paper';
-    var nextLabel = theme === 'blueprint' ? 'Paper' : 'Blueprint';
-    document.querySelectorAll('.theme-label').forEach(function (el) {
-      el.textContent = nextLabel;
-    });
-    var metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'blueprint' ? '#0C172B' : '#162A52');
-    }
-  }
-
-  function toggleTheme() {
-    var current = docEl.getAttribute('data-theme') || 'paper';
-    var next = current === 'blueprint' ? 'paper' : 'blueprint';
-    docEl.setAttribute('data-theme', next);
-    try {
-      localStorage.setItem('gg-theme', next);
-    } catch (e) {}
-    syncThemeUI();
-    showToast('Theme: ' + (next === 'blueprint' ? 'Blueprint' : 'Paper'));
-  }
-
-  document.querySelectorAll('[data-toggle-theme]').forEach(function (btn) {
-    btn.addEventListener('click', toggleTheme);
-  });
-  syncThemeUI();
-
-  /* ------------------------------------------------------------------
-     2. Copy NMLS ID chip
-     ------------------------------------------------------------------ */
-  document.querySelectorAll('[data-copy]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var val = btn.getAttribute('data-copy');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(val).then(function () {
-          showToast('Copied NMLS ID ' + val);
-        });
-      } else {
-        showToast('NMLS ID: ' + val);
-      }
-    });
-  });
-
-  /* ------------------------------------------------------------------
-     3. Interactive 4-Tile Project Showcase Expansion
-     ------------------------------------------------------------------ */
+  var projectGrid = document.querySelector('.projects');
   var projectItems = Array.prototype.slice.call(document.querySelectorAll('.projects .project'));
   var expandedId = null;
+
+  /* The expanded tile spans the full grid width. To avoid holes, it moves to
+     the start of the row it was in; the remaining tiles keep their order. */
+  function layoutProjectGrid() {
+    if (!projectGrid) return;
+    var cols = getComputedStyle(projectGrid).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
+    var openIndex = -1;
+    projectItems.forEach(function (item, i) {
+      if (item.getAttribute('data-project-id') === expandedId) openIndex = i;
+    });
+    var rowStart = openIndex < 0 ? -1 : Math.floor(openIndex / cols) * cols;
+    projectItems.forEach(function (item, i) {
+      item.style.order = String(i === openIndex ? rowStart * 2 - 1 : i * 2);
+    });
+  }
 
   function applyExpandedState(nextId) {
     expandedId = nextId;
@@ -83,19 +38,22 @@
         btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         var label = btn.querySelector('.expand-label');
         var glyph = btn.querySelector('.expand-glyph');
-        if (label) label.textContent = isOpen ? 'Close' : 'Inspect';
-        if (glyph) glyph.textContent = isOpen ? '×' : '⤢';
+        if (label) label.textContent = isOpen ? 'Close' : 'Details';
+        if (glyph) glyph.textContent = isOpen ? '×' : '+';
       }
     });
+    layoutProjectGrid();
   }
+
+  var layoutTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(layoutTimer);
+    layoutTimer = setTimeout(layoutProjectGrid, 120);
+  });
 
   function setExpandedProject(id, shouldScroll) {
     var nextId = expandedId === id ? null : id;
     var targetItem = nextId ? document.querySelector('.project[data-project-id="' + nextId + '"]') : null;
-
-    if (targetItem && targetItem.classList.contains('is-hidden')) {
-      applyProjectFilter('all');
-    }
 
     var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (document.startViewTransition && !prefersReduced) {
@@ -154,31 +112,7 @@
   });
 
   /* ------------------------------------------------------------------
-     4. Project filter pills (All / Public / Private)
-     ------------------------------------------------------------------ */
-  var projectBtns = document.querySelectorAll('[data-project-filter]');
-
-  function applyProjectFilter(filter) {
-    projectBtns.forEach(function (b) {
-      b.classList.toggle('is-active', b.getAttribute('data-project-filter') === filter);
-    });
-    projectItems.forEach(function (item) {
-      var match = filter === 'all' || item.getAttribute('data-access') === filter;
-      item.classList.toggle('is-hidden', !match);
-      if (!match && item.getAttribute('data-project-id') === expandedId) {
-        applyExpandedState(null);
-      }
-    });
-  }
-
-  projectBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      applyProjectFilter(btn.getAttribute('data-project-filter'));
-    });
-  });
-
-  /* ------------------------------------------------------------------
-     5. Timeline category filter pills (All / Real Estate / Boards / HOA & ARC)
+     2. Role filter (All / Real Estate / Boards / HOA & ARC)
      ------------------------------------------------------------------ */
   var roleBtns = document.querySelectorAll('[data-role-filter]');
   var roleItems = document.querySelectorAll('.timeline li[data-category]');
@@ -211,7 +145,7 @@
   });
 
   /* ------------------------------------------------------------------
-     6. Interactive Tenure Map jump + highlight
+     3. Tenure map: jump to a role
      ------------------------------------------------------------------ */
   function jumpToElement(id) {
     var target = document.getElementById(id);
@@ -235,7 +169,7 @@
   });
 
   /* ------------------------------------------------------------------
-     7. Scroll-spy navigation in left rail
+     4. Section links: highlight the current section
      ------------------------------------------------------------------ */
   var navLinks = document.querySelectorAll('.rail-nav a[data-nav]');
   var sections = ['projects', 'timeline', 'earlier']
@@ -262,7 +196,7 @@
   }
 
   /* ------------------------------------------------------------------
-     8. Command Palette (Cmd+K / Ctrl+K / /)
+     5. Search (button, Cmd+K / Ctrl+K, or /)
      ------------------------------------------------------------------ */
   var paletteBackdrop = document.getElementById('palette');
   var paletteInput = document.getElementById('palette-input');
@@ -278,11 +212,13 @@
       var id = item.getAttribute('data-project-id');
       var titleEl = item.querySelector('.what');
       var kickerEl = item.querySelector('.project-kicker');
+      var summaryEl = item.querySelector('.project-summary');
       if (!titleEl || !id) return;
       cmds.push({
-        title: 'Inspect ' + titleEl.textContent.trim(),
-        sub: (kickerEl ? kickerEl.textContent.trim() + ' · ' : '') + 'Expand showcase preview & architecture',
-        kind: 'Showcase',
+        title: titleEl.textContent.trim(),
+        sub: kickerEl ? kickerEl.textContent.trim() : '',
+        kind: 'Project',
+        haystack: summaryEl ? summaryEl.textContent : '',
         action: function () {
           if (expandedId !== id) setExpandedProject(id, true);
           else item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -290,104 +226,20 @@
       });
     });
 
-    cmds.push(
-      {
-        title: 'TD3 — Sign in',
-        sub: 'td3.tennantdevelopments.com · Construction lending platform',
-        kind: 'Login',
-        action: function () { window.open('https://td3.tennantdevelopments.com', '_blank', 'noopener'); }
-      },
-      {
-        title: 'TD3 — Public Documentation',
-        sub: 'github.com/grysngrhm-tech/TD3-docs',
-        kind: 'Docs',
-        action: function () { window.open('https://github.com/grysngrhm-tech/TD3-docs', '_blank', 'noopener'); }
-      },
-      {
-        title: '3D Plan Set — Sign in',
-        sub: 'plans.tennantdevelopments.com · 3D construction plan viewer',
-        kind: 'Login',
-        action: function () { window.open('https://plans.tennantdevelopments.com', '_blank', 'noopener'); }
-      },
-      {
-        title: 'NTAI — Plugins & Documentation',
-        sub: 'github.com/grysngrhm-tech/NTAI-Plugins · NTA curriculum assistant',
-        kind: 'Docs',
-        action: function () { window.open('https://github.com/grysngrhm-tech/NTAI-Plugins', '_blank', 'noopener'); }
-      },
-      {
-        title: 'FireApproved — Open Site',
-        sub: 'fireapproved.com · Wildfire home-hardening evidence directory',
-        kind: 'Public',
-        action: function () { window.open('https://fireapproved.com', '_blank', 'noopener'); }
-      },
-      {
-        title: 'FireApproved — Open Data Mirrors',
-        sub: 'github.com/grysngrhm-tech/fireapproved-data',
-        kind: 'Data',
-        action: function () { window.open('https://github.com/grysngrhm-tech/fireapproved-data', '_blank', 'noopener'); }
-      },
-      {
-        title: 'The Bend Emblem — Open Site',
-        sub: 'bendemblem.com · Historic civic emblem & open vector kit',
-        kind: 'Public',
-        action: function () { window.open('https://bendemblem.com', '_blank', 'noopener'); }
-      },
-      {
-        title: 'Family Tree — Sign in',
-        sub: 'family.graysongraham.com · Encrypted genealogy wheel',
-        kind: 'Login',
-        action: function () { window.open('https://family.graysongraham.com', '_blank', 'noopener'); }
-      }
-    );
-
     document.querySelectorAll('.timeline li[id]').forEach(function (li) {
       var titleEl = li.querySelector('.what');
       var whenEl = li.querySelector('.when');
       var tagEl = li.querySelector('.title-tag');
+      var roleEl = li.querySelector('.role');
       if (!titleEl) return;
       cmds.push({
         title: titleEl.textContent.trim(),
-        sub: [whenEl ? whenEl.textContent.trim() : '', tagEl ? tagEl.textContent.trim() : ''].filter(Boolean).join(' · '),
+        sub: [tagEl ? tagEl.textContent.trim() : '', whenEl ? whenEl.textContent.trim() : ''].filter(Boolean).join(' · '),
         kind: 'Role',
+        haystack: roleEl ? roleEl.textContent : '',
         action: function () { jumpToElement(li.id); }
       });
     });
-
-    cmds.push(
-      {
-        title: 'Switch Theme (Paper / Blueprint)',
-        sub: 'Toggle architectural light paper and dark blueprint modes',
-        kind: 'Action',
-        action: toggleTheme
-      },
-      {
-        title: 'Copy NMLS ID (2273623)',
-        sub: 'Copy mortgage loan originator license number to clipboard',
-        kind: 'Action',
-        action: function () {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText('2273623').then(function () {
-              showToast('Copied NMLS ID 2273623');
-            });
-          } else {
-            showToast('NMLS ID: 2273623');
-          }
-        }
-      },
-      {
-        title: 'Copy Page URL (graysongraham.com)',
-        sub: 'Copy canonical site URL to clipboard',
-        kind: 'Action',
-        action: function () {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText('https://graysongraham.com/').then(function () {
-              showToast('Copied graysongraham.com');
-            });
-          }
-        }
-      }
-    );
 
     return cmds;
   }
@@ -396,17 +248,26 @@
 
   function renderPalette(query) {
     var q = (query || '').trim().toLowerCase();
-    filteredCommands = allCommands.filter(function (c) {
-      if (!q) return true;
-      return (c.title + ' ' + c.sub + ' ' + c.kind).toLowerCase().indexOf(q) !== -1;
-    });
+    /* Title matches first, then the subtitle, then body text. */
+    function rank(c) {
+      if (!q) return 0;
+      if (c.title.toLowerCase().indexOf(q) !== -1) return 1;
+      if (c.sub.toLowerCase().indexOf(q) !== -1) return 2;
+      if (c.haystack.toLowerCase().indexOf(q) !== -1) return 3;
+      return 0;
+    }
+    filteredCommands = allCommands
+      .map(function (c, i) { return { c: c, r: rank(c), i: i }; })
+      .filter(function (x) { return !q || x.r > 0; })
+      .sort(function (a, b) { return a.r - b.r || a.i - b.i; })
+      .map(function (x) { return x.c; });
     activeIndex = 0;
 
     paletteList.innerHTML = '';
     if (!filteredCommands.length) {
       var empty = document.createElement('li');
       empty.className = 'palette-empty';
-      empty.textContent = 'No matching projects, roles, or actions.';
+      empty.textContent = 'No matching projects or roles.';
       paletteList.appendChild(empty);
       return;
     }

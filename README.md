@@ -7,21 +7,25 @@ Built as a fast, zero-dependency static site on GitHub Pages — no build step, 
 ## Features
 
 - **Adaptive architectural layout:** Responsive across phones (`< 680px`), iPad Portrait (`680–1023px`, 2-column top hero), iPad Landscape / laptops (`1024–1359px`), and wide Mac displays (`1360px+`, 3-column dense project grid and 3-column timeline).
-- **Expandable 4-tile software showcase:** Clicking any project tile (or `Inspect ⤢`) expands it into a `2×2` showcase stage with a custom theme-aware architectural SVG diagram explaining how the system works, engineering highlights, verified tech stack, and direct sign-in / documentation links. Public projects (`FireApproved`, `The Bend Emblem`) also include a `How It Works | Live Site` toggle.
-- **Paper / Blueprint themes:** Toggle between warm architectural paper and dark Blueprint drafting mode (`localStorage`-persisted, respects `prefers-color-scheme`).
-- **Command Palette (`⌘K` / `Ctrl+K` / `/`):** Instant keyboard search across projects, roles, external links, and quick actions (switch theme, copy NMLS ID `2273623`, copy URL).
-- **15-year Tenure Map (`2012–2027`):** Interactive career/board span ruler synced with category filters (`All`, `Real Estate`, `Boards`, `HOA & ARC`).
+- **Expandable software showcase:** Clicking any project tile (or `Inspect ⤢`) expands it to the full grid width, at the start of its row so the grid never leaves holes. Each opens a project-specific diagram of how the system works (built in HTML, so text stays readable at every width and the layout stacks on narrow screens), engineering highlights, verified tech stack, and direct sign-in / documentation links. Public projects (`FireApproved`, `The Bend Emblem`) also include a `How It Works | Live Site` toggle.
+- **Light by default, dark on request:** The warm paper palette is the default. The dark Blueprint palette is served only when the visitor's device asks for dark mode (`prefers-color-scheme`). There is no theme switch.
+- **Search:** One search box (or `⌘K` / `Ctrl+K` / `/`) finds projects and roles by name, title or description. Choosing a result opens the project or scrolls to the role.
+- **Roles filter and tenure map:** The current roles can be filtered by `Real Estate`, `Boards` or `HOA & ARC`; the 2012–2027 tenure map follows the filter, and selecting a row jumps to that role.
+- **Section links:** The left rail (and the top bar on tablets) links to Projects, Current Roles and Earlier.
+
+Kept deliberately simple: no theme toggle, no project filter, no copy buttons or pop-up messages.
 - **Print CV stylesheet:** `@media print` strips interactive chrome and formats the page as a clean single-column bio.
 
 ## Repository layout
 
 ```text
-index.html        Main document, JSON-LD ProfilePage schema, inline SVG system diagrams
-styles.css        Design tokens (Paper + Blueprint themes), responsive grid, print rules
-app.js            Vanilla JS: theme toggle, 4-tile showcase expansion, filters, Cmd+K palette
+index.html        Main document, JSON-LD ProfilePage schema, responsive HTML project diagrams
+styles.css        Design tokens (light palette, dark palette via prefers-color-scheme), responsive grid, print rules
+app.js            Vanilla JS: showcase expansion and grid ordering, roles filter, tenure map jumps, section highlighting, search
 CNAME             GitHub Pages custom domain (graysongraham.com)
 .nojekyll         Disables Jekyll processing on GitHub Pages
 favicon.svg       Vector monogram favicon
+fonts/            Self-hosted Inter, Newsreader, JetBrains Mono (latin, OFL)
 llms.txt          Concise machine-readable profile & project index
 robots.txt        Crawler rules + sitemap pointer
 sitemap.xml       XML sitemap

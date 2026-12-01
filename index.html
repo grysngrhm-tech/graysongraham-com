@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en" data-theme="paper">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Grayson Graham · Bend, Oregon</title>
   <meta name="description" content="Grayson Graham, Bend, Oregon. Real estate development, construction finance (TD2, NMLS 2273623), board leadership, and software engineering: TD3, 3D Plan Set, NTAI, FireApproved, and The Bend Emblem.">
   <meta name="author" content="Grayson Graham">
-  <meta name="theme-color" content="#162A52">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#162A52" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0C172B" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://graysongraham.com/">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Grayson Graham · Bend, Oregon">
@@ -25,22 +27,9 @@
   <meta name="twitter:site" content="@GRYSNGRHM">
   <meta name="twitter:creator" content="@GRYSNGRHM">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('gg-theme');
-        if (saved === 'blueprint' || saved === 'paper') {
-          document.documentElement.setAttribute('data-theme', saved);
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          document.documentElement.setAttribute('data-theme', 'blueprint');
-        }
-      } catch (e) {}
-    })();
-  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -60,7 +49,7 @@
         "name": "Grayson Graham",
         "isPartOf": { "@id": "https://graysongraham.com/#website" },
         "mainEntity": { "@id": "https://graysongraham.com/#person" },
-        "dateModified": "2026-11-29"
+        "dateModified": "2026-11-30"
       },
       {
         "@type": "Person",
@@ -108,11 +97,9 @@
       <a href="#earlier">Earlier</a>
     </nav>
     <div class="mobile-actions">
-      <button type="button" class="icon-btn" data-open-palette aria-label="Open quick jump palette">
-        <span class="mono">⌘K</span>
-      </button>
-      <button type="button" class="icon-btn" data-toggle-theme aria-label="Switch color theme">
-        <span class="theme-label mono">Blueprint</span>
+      <button type="button" class="icon-btn" data-open-palette aria-label="Search projects and roles">
+        <svg class="search-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M 10.5 10.5 L 14 14"/></svg>
+        <span>Search</span>
       </button>
     </div>
   </div>
@@ -134,13 +121,10 @@
             </div>
 
             <div class="rail-controls">
-              <button type="button" class="cmd-trigger" data-open-palette aria-label="Search projects, roles, and links">
-                <span class="cmd-trigger-text">Jump to project or role…</span>
+              <button type="button" class="cmd-trigger" data-open-palette aria-label="Search projects and roles">
+                <svg class="search-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M 10.5 10.5 L 14 14"/></svg>
+                <span class="cmd-trigger-text">Search projects and roles</span>
                 <kbd class="kbd">⌘K</kbd>
-              </button>
-              <button type="button" class="theme-toggle" data-toggle-theme aria-label="Switch between Paper and Blueprint theme">
-                <span class="theme-dot" aria-hidden="true"></span>
-                <span class="theme-label">Blueprint</span>
               </button>
             </div>
           </div>
@@ -165,11 +149,7 @@
             <li><a rel="me" href="https://x.com/GRYSNGRHM">@GRYSNGRHM</a></li>
             <li><a rel="me" href="https://www.linkedin.com/in/graysongraham">LinkedIn</a></li>
             <li><a rel="me" href="https://github.com/grysngrhm-tech">GitHub</a></li>
-            <li>
-              <button type="button" class="copy-chip" data-copy="2273623" title="Copy NMLS ID">
-                NMLS 2273623
-              </button>
-            </li>
+            <li><a href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/2273623">NMLS 2273623</a></li>
           </ul>
         </div>
       </div>
@@ -182,12 +162,7 @@
           <div class="section-bar">
             <div class="section-title-wrap">
               <h2 id="projects-heading"><span class="sec-idx">01</span> Software &amp; Web Showcase</h2>
-              <span class="section-sub">Select any project to expand architecture, stack, and preview</span>
-            </div>
-            <div class="filter-group" role="group" aria-label="Filter projects">
-              <button type="button" class="pill is-active" data-project-filter="all">All <span class="pill-n">6</span></button>
-              <button type="button" class="pill" data-project-filter="public">Public <span class="pill-n">2</span></button>
-              <button type="button" class="pill" data-project-filter="private">Private <span class="pill-n">4</span></button>
+              <span class="section-sub">Select a project to see how it works</span>
             </div>
           </div>
 
@@ -201,9 +176,9 @@
                 </div>
                 <div class="project-head-right">
                   <span class="badge">Private</span>
-                  <button type="button" class="expand-btn" data-expand="td3" aria-expanded="false" aria-controls="detail-td3" aria-label="Expand TD3 showcase">
-                    <span class="expand-label">Inspect</span>
-                    <span class="expand-glyph" aria-hidden="true">⤢</span>
+                  <button type="button" class="expand-btn" data-expand="td3" aria-expanded="false" aria-controls="detail-td3" aria-label="Show details for TD3">
+                    <span class="expand-label">Details</span>
+                    <span class="expand-glyph" aria-hidden="true">+</span>
                   </button>
                 </div>
               </div>
@@ -214,67 +189,52 @@
                 <div class="showcase-stage">
                   <div class="browser-chrome">
                     <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="chrome-url">td3 · construction-loan lifecycle</span>
+                    <span class="chrome-url">td3 · one draw, start to finish</span>
                     <span class="chrome-tag">System Blueprint</span>
                   </div>
-                  <div class="stage-schematic" role="img" aria-label="TD3 architecture diagram showing loan origination and builder invoices flowing through the TD3 AI engine into draw funding, wire batches, and Outlook approvals">
-                    <svg viewBox="0 0 840 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <defs>
-                        <pattern id="td3-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-                          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="1"/>
-                        </pattern>
-                      </defs>
-                      <rect width="840" height="340" fill="url(#td3-grid)"/>
+                  <div class="stage-schematic">
+                    <div class="dg dg-lanes" role="group" aria-label="How one construction draw moves through TD3, in five steps across three roles">
+                      <div class="dg-rail" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+                      <div class="dg-band" style="--row: 2" aria-hidden="true">Builder</div>
+                      <div class="dg-band is-core-lane" style="--row: 3" aria-hidden="true">TD3</div>
+                      <div class="dg-band" style="--row: 4" aria-hidden="true">Lending team</div>
 
-                      <!-- Left: Intake & Builder Portal -->
-                      <rect x="30" y="38" width="212" height="264" rx="8" class="sch-box"/>
-                      <text x="48" y="66" class="sch-kicker">01 · ORIGINATION &amp; INTAKE</text>
-                      <rect x="48" y="84" width="176" height="42" rx="5" class="sch-pill"/>
-                      <text x="62" y="109" class="sch-label">Loans &amp; Cost Budgets</text>
-                      <rect x="48" y="138" width="176" height="42" rx="5" class="sch-pill"/>
-                      <text x="62" y="163" class="sch-label">Builder Portal Draws</text>
-                      <rect x="48" y="192" width="176" height="42" rx="5" class="sch-pill"/>
-                      <text x="62" y="217" class="sch-label">Invoices &amp; Lien Waivers</text>
-                      <text x="48" y="264" class="sch-meta">Same codebase · RLS scoped</text>
-                      <text x="48" y="282" class="sch-meta">Builders see only own loans</text>
-
-                      <!-- Connector 1 -->
-                      <path d="M 242 170 L 296 170" class="sch-wire"/>
-                      <polygon points="296,165 306,170 296,175" class="sch-arrow"/>
-
-                      <!-- Center: TD3 Core Engine -->
-                      <rect x="306" y="38" width="228" height="264" rx="8" class="sch-box sch-box-core"/>
-                      <text x="324" y="66" class="sch-kicker sch-accent">02 · TD3 CORE ENGINE</text>
-                      <text x="324" y="96" class="sch-title">Unified Loan Ledger</text>
-                      <rect x="324" y="114" width="192" height="36" rx="5" class="sch-pill"/>
-                      <text x="336" y="136" class="sch-label">AI Invoice → Cost Code Match</text>
-                      <rect x="324" y="160" width="192" height="36" rx="5" class="sch-pill"/>
-                      <text x="336" y="182" class="sch-label">Polymorphic Search Canvas</text>
-                      <rect x="324" y="206" width="192" height="36" rx="5" class="sch-pill"/>
-                      <text x="336" y="228" class="sch-label">Variance &amp; Audit Trail</text>
-                      <text x="324" y="274" class="sch-meta">Next.js 16 · Supabase · Claude</text>
-
-                      <!-- Connectors 2 -->
-                      <path d="M 534 112 L 588 94" class="sch-wire"/>
-                      <path d="M 534 170 L 588 170" class="sch-wire"/>
-                      <path d="M 534 228 L 588 246" class="sch-wire"/>
-                      <polygon points="586,89 596,92 589,99" class="sch-arrow"/>
-                      <polygon points="586,165 596,170 586,175" class="sch-arrow"/>
-                      <polygon points="589,241 596,248 586,251" class="sch-arrow"/>
-
-                      <!-- Right: Execution & Approvals -->
-                      <rect x="596" y="48" width="214" height="68" rx="7" class="sch-box"/>
-                      <text x="612" y="75" class="sch-label-bold">Draw &amp; Staging Queue</text>
-                      <text x="612" y="95" class="sch-meta">Live portfolio &amp; inspection</text>
-
-                      <rect x="596" y="136" width="214" height="68" rx="7" class="sch-box"/>
-                      <text x="612" y="163" class="sch-label-bold">Wire Batches &amp; Payoffs</text>
-                      <text x="612" y="183" class="sch-meta">Staged funding · payoff calc</text>
-
-                      <rect x="596" y="224" width="214" height="68" rx="7" class="sch-box"/>
-                      <text x="612" y="251" class="sch-label-bold">Outlook Adaptive Cards</text>
-                      <text x="612" y="271" class="sch-meta">One-click inbox approvals</text>
-                    </svg>
+                      <div class="dg-node" style="--col: 1; --row: 2">
+                        <span class="dg-k">Step 1<span class="dg-lane"> · Builder</span></span>
+                        <span class="dg-t">Draw request</span>
+                        <span class="dg-m">Invoices and lien waivers through the builder portal</span>
+                      </div>
+                      <div class="dg-arrow dg-narrow-only">invoices in</div>
+                      <div class="dg-node is-core" style="--col: 2; --row: 3">
+                        <span class="dg-k">Step 2<span class="dg-lane"> · TD3</span></span>
+                        <span class="dg-t">AI invoice match</span>
+                        <span class="dg-m">Each line mapped to a standardized cost code</span>
+                      </div>
+                      <div class="dg-arrow dg-narrow-only">matched lines</div>
+                      <div class="dg-node is-core" style="--col: 3; --row: 3">
+                        <span class="dg-k">Step 3<span class="dg-lane"> · TD3</span></span>
+                        <span class="dg-t">Variance check</span>
+                        <span class="dg-m">Overruns flagged against the budget before funding</span>
+                      </div>
+                      <div class="dg-arrow dg-narrow-only">approval card</div>
+                      <div class="dg-node" style="--col: 4; --row: 4">
+                        <span class="dg-k">Step 4<span class="dg-lane"> · Lending team</span></span>
+                        <span class="dg-t">Approve in Outlook</span>
+                        <span class="dg-m">Adaptive Card: confirm the wire date in one click</span>
+                      </div>
+                      <div class="dg-arrow dg-narrow-only">approved</div>
+                      <div class="dg-node is-core" style="--col: 5; --row: 3">
+                        <span class="dg-k">Step 5<span class="dg-lane"> · TD3</span></span>
+                        <span class="dg-t">Wire batch</span>
+                        <span class="dg-m">Funded, ledger and audit trail written</span>
+                      </div>
+                      <div class="dg-arrow dg-narrow-only">status</div>
+                      <div class="dg-node is-quiet" style="--col: 5; --row: 2">
+                        <span class="dg-k">Step 5<span class="dg-lane"> · Builder</span></span>
+                        <span class="dg-t">Sees it funded</span>
+                        <span class="dg-m">Same app, row-level security: own loans only</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
@@ -331,9 +291,9 @@
                 </div>
                 <div class="project-head-right">
                   <span class="badge">Private</span>
-                  <button type="button" class="expand-btn" data-expand="plans" aria-expanded="false" aria-controls="detail-plans" aria-label="Expand 3D Plan Set showcase">
-                    <span class="expand-label">Inspect</span>
-                    <span class="expand-glyph" aria-hidden="true">⤢</span>
+                  <button type="button" class="expand-btn" data-expand="plans" aria-expanded="false" aria-controls="detail-plans" aria-label="Show details for 3D Plan Set">
+                    <span class="expand-label">Details</span>
+                    <span class="expand-glyph" aria-hidden="true">+</span>
                   </button>
                 </div>
               </div>
@@ -344,83 +304,86 @@
                 <div class="showcase-stage">
                   <div class="browser-chrome">
                     <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="chrome-url">3d plan set · vector pdf to 3d geometry pipeline</span>
+                    <span class="chrome-url">3d plan set · sheet to model</span>
                     <span class="chrome-tag">System Blueprint</span>
                   </div>
-                  <div class="stage-schematic" role="img" aria-label="3D Plan Set architecture diagram showing vector construction plan PDFs converted into an isometric 3D building model with sheet overlays, revision diffing, and offline passkey sharing">
-                    <svg viewBox="0 0 840 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <defs>
-                        <pattern id="plans-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-                          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="1"/>
-                        </pattern>
-                      </defs>
-                      <rect width="840" height="340" fill="url(#plans-grid)"/>
-
-                      <!-- Left: Vector PDF Intake -->
-                      <rect x="30" y="38" width="204" height="264" rx="8" class="sch-box"/>
-                      <text x="48" y="66" class="sch-kicker">01 · PLAN SET PDF</text>
-                      <!-- Mini blueprint sheet stack -->
-                      <rect x="54" y="88" width="156" height="96" rx="4" class="sch-pill"/>
-                      <path d="M 70 112 H 154 V 164 H 70 Z M 108 112 V 164 M 154 134 H 192 V 164 H 154" class="sch-draft" stroke-width="1.3"/>
-                      <path d="M 108 136 A 14 14 0 0 1 122 150" class="sch-draft-accent" stroke-width="1.2"/>
-                      <text x="64" y="104" class="sch-micro">SHEET A1.0 · SCALE 1/4"=1'-0"</text>
-                      <text x="48" y="212" class="sch-label">Vector Linework + OCR</text>
-                      <text x="48" y="234" class="sch-meta">Floor plans · elevations</text>
-                      <text x="48" y="252" class="sch-meta">Roof · site · schedules</text>
-                      <text x="48" y="280" class="sch-meta">Deterministic intake CLI</text>
-
-                      <!-- Connector 1 -->
-                      <path d="M 234 170 L 282 170" class="sch-wire"/>
-                      <polygon points="282,165 292,170 282,175" class="sch-arrow"/>
-
-                      <!-- Center: Isometric 3D Geometry Model -->
-                      <rect x="292" y="38" width="256" height="264" rx="8" class="sch-box sch-box-core"/>
-                      <text x="310" y="66" class="sch-kicker sch-accent">02 · 3D GEOMETRY &amp; DIFF</text>
-                      <!-- Isometric House Wireframe -->
-                      <g transform="translate(332, 86)">
-                        <!-- Ground footprint plane -->
-                        <polygon points="88,128 168,88 88,48 8,88" class="sch-iso-fill" stroke-dasharray="3 3"/>
-                        <!-- Back / Left / Right walls -->
-                        <polygon points="22,88 88,122 88,68 22,34" class="sch-iso-wall"/>
-                        <polygon points="88,122 154,88 154,34 88,68" class="sch-iso-wall-alt"/>
-                        <!-- Gable roof -->
-                        <polygon points="16,36 88,72 88,18 54,4" class="sch-iso-roof"/>
-                        <polygon points="88,72 160,36 122,4 88,18" class="sch-iso-roof-alt"/>
-                        <!-- Ridge & gable accent -->
-                        <path d="M 54,4 L 122,4 M 88,18 L 88,122" class="sch-draft-accent" stroke-width="1.5"/>
-                        <!-- Windows & Door -->
-                        <polygon points="40,80 58,89 58,64 40,55" class="sch-pill"/>
-                        <polygon points="104,96 120,88 120,66 104,74" class="sch-pill"/>
-                        <polygon points="130,83 144,76 144,58 130,65" class="sch-pill"/>
-                        <!-- Dimension callout line -->
-                        <path d="M 22,102 L 88,136" class="sch-draft-accent" stroke-width="1" stroke-dasharray="2 2"/>
-                        <text x="12" y="130" class="sch-micro">38'-6"</text>
-                      </g>
-                      <text x="310" y="252" class="sch-label">Walls Painted with Drawings</text>
-                      <text x="310" y="272" class="sch-meta">Rev diff · measure · schedules</text>
-                      <text x="310" y="288" class="sch-meta">Three.js · React Three Fiber</text>
-
-                      <!-- Connectors 2 -->
-                      <path d="M 548 112 L 594 94" class="sch-wire"/>
-                      <path d="M 548 170 L 594 170" class="sch-wire"/>
-                      <path d="M 548 228 L 594 246" class="sch-wire"/>
-                      <polygon points="592,89 602,92 595,99" class="sch-arrow"/>
-                      <polygon points="592,165 602,170 592,175" class="sch-arrow"/>
-                      <polygon points="595,241 602,248 592,251" class="sch-arrow"/>
-
-                      <!-- Right: Field & ARC Delivery -->
-                      <rect x="602" y="48" width="208" height="68" rx="7" class="sch-box"/>
-                      <text x="618" y="75" class="sch-label-bold">ARC Design Review</text>
-                      <text x="618" y="95" class="sch-meta">Massing · setbacks · rev diffs</text>
-
-                      <rect x="602" y="136" width="208" height="68" rx="7" class="sch-box"/>
-                      <text x="618" y="163" class="sch-label-bold">Offline Phone Package</text>
-                      <text x="618" y="183" class="sch-meta">3D · sheets · search on jobsite</text>
-
-                      <rect x="602" y="224" width="208" height="68" rx="7" class="sch-box"/>
-                      <text x="618" y="251" class="sch-label-bold">Private Passkey Portal</text>
-                      <text x="618" y="271" class="sch-meta">Scoped grants · noindex links</text>
-                    </svg>
+                  <div class="stage-schematic">
+                    <div class="dg dg-plans" role="group" aria-label="How 3D Plan Set turns a vector plan PDF into a measurable 3D model, compares revisions, and delivers to reviewers, builders and the field">
+                      <div class="dg-row">
+                        <div class="dg-node">
+                          <svg class="dg-ill" viewBox="0 0 160 100" aria-hidden="true">
+                            <rect x="6" y="4" width="148" height="92" rx="3" class="il-paper"/>
+                            <path d="M 112 4 V 96 M 112 70 H 154 M 112 82 H 154" class="il-faint"/>
+                            <path d="M 20 18 H 96 V 78 H 20 Z M 58 18 V 52 M 20 52 H 74 M 74 52 V 78" class="il-line"/>
+                            <path d="M 58 40 A 12 12 0 0 1 70 52" class="il-hot"/>
+                            <path d="M 34 52 V 46 M 86 18 V 26" class="il-line"/>
+                            <path d="M 20 86 H 96" class="il-faint"/>
+                            <path d="M 20 83 V 89 M 96 83 V 89" class="il-faint"/>
+                          </svg>
+                          <span class="dg-k">01 · Plan set</span>
+                          <span class="dg-t">Vector plan PDF</span>
+                          <span class="dg-m">Floor plans, elevations, roof, site and schedules</span>
+                        </div>
+                        <div class="dg-arrow">parse + OCR</div>
+                        <div class="dg-node">
+                          <svg class="dg-ill" viewBox="0 0 160 100" aria-hidden="true">
+                            <path d="M 30 16 H 130 V 84 H 30 Z M 80 16 V 56 M 30 56 H 104 M 104 56 V 84" class="il-line"/>
+                            <g class="il-dot-hot">
+                              <circle cx="30" cy="16" r="3"/><circle cx="130" cy="16" r="3"/><circle cx="130" cy="84" r="3"/><circle cx="30" cy="84" r="3"/>
+                              <circle cx="80" cy="16" r="3"/><circle cx="80" cy="56" r="3"/><circle cx="104" cy="56" r="3"/><circle cx="104" cy="84" r="3"/><circle cx="30" cy="56" r="3"/>
+                            </g>
+                            <path d="M 30 6 H 130 M 30 2 V 10 M 130 2 V 10" class="il-faint"/>
+                            <path d="M 140 16 V 84 M 136 16 H 144 M 136 84 H 144" class="il-faint"/>
+                          </svg>
+                          <span class="dg-k">02 · Intake</span>
+                          <span class="dg-t">Scaled linework</span>
+                          <span class="dg-m">Deterministic intake CLI verifies every sheet</span>
+                        </div>
+                        <div class="dg-arrow">extrude</div>
+                        <div class="dg-node is-core">
+                          <svg class="dg-ill" viewBox="0 -8 160 106" aria-hidden="true">
+                            <polygon points="80,96 150,62 80,28 10,62" class="il-fill" stroke-dasharray="3 3" style="stroke: var(--accent); stroke-opacity: .4"/>
+                            <polygon points="22,62 80,92 80,48 22,18" class="il-surface il-line"/>
+                            <polygon points="80,92 138,62 138,18 80,48" class="il-line" style="fill: var(--canvas)"/>
+                            <polygon points="16,20 80,52 80,8 50,-4" class="il-fill il-hot"/>
+                            <polygon points="80,52 144,20 112,-4 80,8" class="il-fill-hot il-hot"/>
+                            <path d="M 34 52 L 50 60 V 40 L 34 32 Z M 94 74 L 108 67 V 50 L 94 57 Z M 116 63 L 128 57 V 42 L 116 48 Z" class="il-line"/>
+                            <path d="M 30 50 L 46 58 M 30 40 L 46 48" class="il-faint"/>
+                          </svg>
+                          <span class="dg-k">03 · Model</span>
+                          <span class="dg-t">Measurable 3D building</span>
+                          <span class="dg-m">Walls and roof painted with the original drawings</span>
+                        </div>
+                      </div>
+                      <div class="dg-gap"></div>
+                      <div class="dg-row dg-split">
+                        <div class="dg-node is-h">
+                          <svg class="dg-ill" viewBox="0 0 160 64" aria-hidden="true">
+                            <rect x="2" y="6" width="72" height="54" rx="3" class="il-paper"/>
+                            <rect x="86" y="6" width="72" height="54" rx="3" class="il-paper"/>
+                            <path d="M 12 16 H 64 V 50 H 12 Z M 40 16 V 50" class="il-line"/>
+                            <path d="M 96 16 H 148 V 50 H 96 Z" class="il-line"/>
+                            <path d="M 40 16 V 50" class="il-faint" stroke-dasharray="2 3" transform="translate(84 0)"/>
+                            <path d="M 132 16 V 50" class="il-hot"/>
+                            <path d="M 124 33 H 129 M 126 30 L 129 33 L 126 36" class="il-hot"/>
+                          </svg>
+                          <div>
+                            <span class="dg-k">What changed</span>
+                            <span class="dg-t">Revision diff</span>
+                            <span class="dg-m">Compares preliminary and final sets, separating real design shifts from minor sheet edits</span>
+                          </div>
+                        </div>
+                        <div class="dg-arrow dg-narrow-only">shared as</div>
+                        <div class="dg-node" style="flex: 1.15 1 0">
+                          <span class="dg-k">Delivered to</span>
+                          <ul class="dg-list">
+                            <li>ARC reviewers <span>· massing, setbacks, revision diffs</span></li>
+                            <li>Builders <span>· private passkey portal, scoped grants</span></li>
+                            <li>The field <span>· offline phone package with 3D, sheets and search</span></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
@@ -476,9 +439,9 @@
                 </div>
                 <div class="project-head-right">
                   <span class="badge">Private</span>
-                  <button type="button" class="expand-btn" data-expand="ntai" aria-expanded="false" aria-controls="detail-ntai" aria-label="Expand NTAI showcase">
-                    <span class="expand-label">Inspect</span>
-                    <span class="expand-glyph" aria-hidden="true">⤢</span>
+                  <button type="button" class="expand-btn" data-expand="ntai" aria-expanded="false" aria-controls="detail-ntai" aria-label="Show details for NTAI">
+                    <span class="expand-label">Details</span>
+                    <span class="expand-glyph" aria-hidden="true">+</span>
                   </button>
                 </div>
               </div>
@@ -489,66 +452,54 @@
                 <div class="showcase-stage">
                   <div class="browser-chrome">
                     <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="chrome-url">ntai · curriculum rag &amp; mcp architecture</span>
+                    <span class="chrome-url">ntai · one question, traced</span>
                     <span class="chrome-tag">System Blueprint</span>
                   </div>
-                  <div class="stage-schematic" role="img" aria-label="NTAI architecture diagram connecting curriculum corpus through citation-verified retrieval and OIDC/MCP server to NTA Connect and Claude plugins">
-                    <svg viewBox="0 0 840 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <defs>
-                        <pattern id="ntai-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-                          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="1"/>
-                        </pattern>
-                      </defs>
-                      <rect width="840" height="340" fill="url(#ntai-grid)"/>
-                      <!-- Left column: Knowledge sources -->
-                      <rect x="34" y="42" width="206" height="256" rx="8" class="sch-box"/>
-                      <text x="52" y="70" class="sch-kicker">01 · CURRICULUM CORPUS</text>
-                      <rect x="52" y="88" width="170" height="40" rx="5" class="sch-pill"/>
-                      <text x="66" y="112" class="sch-label">Textbooks &amp; Modules</text>
-                      <rect x="52" y="140" width="170" height="40" rx="5" class="sch-pill"/>
-                      <text x="66" y="164" class="sch-label">Lectures &amp; Guides</text>
-                      <rect x="52" y="192" width="170" height="40" rx="5" class="sch-pill"/>
-                      <text x="66" y="216" class="sch-label">NIH Fact Sheets</text>
-                      <text x="52" y="264" class="sch-meta">6,300+ indexed chunks</text>
-                      <text x="52" y="280" class="sch-meta">Named-reviewer approval gate</text>
-
-                      <!-- Connector 1 -->
-                      <path d="M 240 170 L 306 170" class="sch-wire"/>
-                      <polygon points="306,165 316,170 306,175" class="sch-arrow"/>
-
-                      <!-- Center column: NTAI Engine -->
-                      <rect x="316" y="42" width="212" height="256" rx="8" class="sch-box sch-box-core"/>
-                      <text x="334" y="70" class="sch-kicker sch-accent">02 · NTAI ENGINE</text>
-                      <text x="334" y="102" class="sch-title">Citation-Checked RAG</text>
-                      <rect x="334" y="120" width="176" height="34" rx="5" class="sch-pill"/>
-                      <text x="346" y="141" class="sch-label">Hybrid Retrieval + Evals</text>
-                      <rect x="334" y="164" width="176" height="34" rx="5" class="sch-pill"/>
-                      <text x="346" y="185" class="sch-label">MCP Server + OIDC Auth</text>
-                      <rect x="334" y="208" width="176" height="34" rx="5" class="sch-pill"/>
-                      <text x="346" y="229" class="sch-label">Role &amp; Privacy Guardrails</text>
-                      <text x="334" y="274" class="sch-meta">TypeScript · AWS · Postgres</text>
-
-                      <!-- Connectors 2 -->
-                      <path d="M 528 112 L 594 94" class="sch-wire"/>
-                      <path d="M 528 170 L 594 170" class="sch-wire"/>
-                      <path d="M 528 228 L 594 246" class="sch-wire"/>
-                      <polygon points="592,89 602,92 595,99" class="sch-arrow"/>
-                      <polygon points="592,165 602,170 592,175" class="sch-arrow"/>
-                      <polygon points="595,241 602,248 592,251" class="sch-arrow"/>
-
-                      <!-- Right column: Role Surfaces -->
-                      <rect x="602" y="52" width="204" height="68" rx="7" class="sch-box"/>
-                      <text x="618" y="78" class="sch-label-bold">NTA Student Plugin</text>
-                      <text x="618" y="98" class="sch-meta">Cited study · hints first</text>
-
-                      <rect x="602" y="136" width="204" height="68" rx="7" class="sch-box"/>
-                      <text x="618" y="162" class="sch-label-bold">NTA Staff Plugin</text>
-                      <text x="618" y="182" class="sch-meta">Curriculum lookup · PHI guard</text>
-
-                      <rect x="602" y="220" width="204" height="68" rx="7" class="sch-box"/>
-                      <text x="618" y="246" class="sch-label-bold">NTA Instructor Plugin</text>
-                      <text x="618" y="266" class="sch-meta">Mastery tracking · briefs</text>
-                    </svg>
+                  <div class="stage-schematic">
+                    <div class="dg dg-ntai" role="group" aria-label="How NTAI answers a question: five steps from the question to a cited answer, with an example answer">
+                      <ol class="dg-trace">
+                        <li class="dg-node">
+                          <span class="dg-k">Ask</span>
+                          <span class="dg-t">Question in a plugin or NTA Connect</span>
+                          <span class="dg-m">Student, instructor or staff skill</span>
+                        </li>
+                        <li class="dg-node">
+                          <span class="dg-k">Authorize</span>
+                          <span class="dg-t">MCP server and OIDC sign-in</span>
+                          <span class="dg-m">Your role decides what NTAI can show and how it answers</span>
+                        </li>
+                        <li class="dg-node">
+                          <span class="dg-k">Retrieve</span>
+                          <span class="dg-t">Hybrid search of the curriculum</span>
+                          <span class="dg-m">6,300+ chunks: textbooks, modules, lectures, guides, NIH fact sheets</span>
+                        </li>
+                        <li class="dg-node is-core">
+                          <span class="dg-k">Verify</span>
+                          <span class="dg-t">Citation check</span>
+                          <span class="dg-m">The answer is checked against the passages it cites and the role's guardrails</span>
+                        </li>
+                        <li class="dg-node">
+                          <span class="dg-k">Answer</span>
+                          <span class="dg-t">Cited reply, hints first for students</span>
+                        </li>
+                      </ol>
+                      <div class="dg-side">
+                        <div class="dg-node">
+                          <span class="dg-k">Example answer · illustrative</span>
+                          <p class="dg-q">How does digestion begin?</p>
+                          <p class="dg-a">Digestion starts in the brain: seeing and smelling food prompts the release of saliva and stomach acid <sup>1</sup>. Chewing then mixes food with salivary enzymes <sup>2</sup>.</p>
+                          <ol class="dg-sources">
+                            <li>Digestion module</li>
+                            <li>Digestion lecture guide</li>
+                          </ol>
+                        </div>
+                        <div class="dg-node is-quiet">
+                          <span class="dg-k">Before anything reaches the index</span>
+                          <span class="dg-t">Retrieval evals and named-reviewer approval</span>
+                          <span class="dg-m">Every content update is tested and signed off by a person</span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
@@ -604,9 +555,9 @@
                 </div>
                 <div class="project-head-right">
                   <span class="badge badge-public">Public</span>
-                  <button type="button" class="expand-btn" data-expand="fireapproved" aria-expanded="false" aria-controls="detail-fireapproved" aria-label="Expand FireApproved showcase">
-                    <span class="expand-label">Inspect</span>
-                    <span class="expand-glyph" aria-hidden="true">⤢</span>
+                  <button type="button" class="expand-btn" data-expand="fireapproved" aria-expanded="false" aria-controls="detail-fireapproved" aria-label="Show details for FireApproved">
+                    <span class="expand-label">Details</span>
+                    <span class="expand-glyph" aria-hidden="true">+</span>
                   </button>
                 </div>
               </div>
@@ -624,62 +575,51 @@
                     </div>
                   </div>
 
-                  <div class="stage-schematic" data-stage-panel="blueprint" role="img" aria-label="FireApproved architecture diagram linking state fire-marshal listings, extension research, and WUI codes into a ZIP-localized static directory and CC BY 4.0 open data mirrors">
-                    <svg viewBox="0 0 840 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <defs>
-                        <pattern id="fire-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-                          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="1"/>
-                        </pattern>
-                      </defs>
-                      <rect width="840" height="340" fill="url(#fire-grid)"/>
-
-                      <!-- Left: Primary Sources -->
-                      <rect x="30" y="38" width="212" height="264" rx="8" class="sch-box"/>
-                      <text x="48" y="66" class="sch-kicker">01 · PRIMARY SOURCES</text>
-                      <rect x="48" y="84" width="176" height="42" rx="5" class="sch-pill"/>
-                      <text x="62" y="109" class="sch-label">OSFM BML Listings</text>
-                      <rect x="48" y="138" width="176" height="42" rx="5" class="sch-pill"/>
-                      <text x="62" y="163" class="sch-label">Extension Plant Studies</text>
-                      <rect x="48" y="192" width="176" height="42" rx="5" class="sch-pill"/>
-                      <text x="62" y="217" class="sch-label">Adopted WUI &amp; R327</text>
-                      <text x="48" y="264" class="sch-meta">Documents 1968–2026</text>
-                      <text x="48" y="282" class="sch-meta">Zero proprietary ratings</text>
-
-                      <!-- Connector 1 -->
-                      <path d="M 242 170 L 296 170" class="sch-wire"/>
-                      <polygon points="296,165 306,170 296,175" class="sch-arrow"/>
-
-                      <!-- Center: Citation Graph -->
-                      <rect x="306" y="38" width="228" height="264" rx="8" class="sch-box sch-box-core"/>
-                      <text x="324" y="66" class="sch-kicker sch-accent">02 · CITATION DIRECTORY</text>
-                      <text x="324" y="96" class="sch-title">Source-Linked Graph</text>
-                      <rect x="324" y="114" width="192" height="36" rx="5" class="sch-pill"/>
-                      <text x="336" y="136" class="sch-label">3,801 Plant Records</text>
-                      <rect x="324" y="160" width="192" height="36" rx="5" class="sch-pill"/>
-                      <text x="336" y="182" class="sch-label">395 Listed Materials</text>
-                      <rect x="324" y="206" width="192" height="36" rx="5" class="sch-pill"/>
-                      <text x="336" y="228" class="sch-label">192 Code &amp; Prep Guides</text>
-                      <text x="324" y="274" class="sch-meta">Astro · Pagefind · JSON Twins</text>
-
-                      <!-- Connectors 2 -->
-                      <path d="M 534 128 L 588 106" class="sch-wire"/>
-                      <path d="M 534 212 L 588 234" class="sch-wire"/>
-                      <polygon points="586,101 596,104 589,111" class="sch-arrow"/>
-                      <polygon points="589,229 596,236 586,239" class="sch-arrow"/>
-
-                      <!-- Right: Delivery -->
-                      <rect x="596" y="54" width="214" height="102" rx="7" class="sch-box"/>
-                      <text x="612" y="84" class="sch-label-bold">Local ZIP Matching</text>
-                      <text x="612" y="106" class="sch-meta">Runs in-browser · 53 states</text>
-                      <text x="612" y="124" class="sch-meta">ZIP never leaves device</text>
-                      <text x="612" y="142" class="sch-meta">Instant Pagefind search</text>
-
-                      <rect x="596" y="182" width="214" height="102" rx="7" class="sch-box"/>
-                      <text x="612" y="212" class="sch-label-bold">CC BY 4.0 Open Data</text>
-                      <text x="612" y="234" class="sch-meta">GitHub · Zenodo DOIs</text>
-                      <text x="612" y="252" class="sch-meta">Hugging Face · Kaggle</text>
-                      <text x="612" y="270" class="sch-meta">Wikidata linked entities</text>
-                    </svg>
+                  <div class="stage-schematic" data-stage-panel="blueprint">
+                    <div class="dg dg-fire dg-grid" role="group" aria-label="How FireApproved keeps provenance: primary sources are cited field by field in each record, matched to your ZIP code inside your browser, and mirrored as open data">
+                      <div class="dg-node">
+                        <svg class="dg-ill" viewBox="0 0 120 64" aria-hidden="true" style="max-width: 9rem">
+                          <rect x="30" y="2" width="44" height="56" rx="2" class="il-paper"/>
+                          <rect x="38" y="5" width="44" height="56" rx="2" class="il-paper"/>
+                          <rect x="46" y="8" width="44" height="56" rx="2" class="il-paper"/>
+                          <path d="M 53 18 H 83 M 53 25 H 83 M 53 32 H 76 M 53 39 H 83 M 53 46 H 70" class="il-faint"/>
+                          <path d="M 53 32 H 76" class="il-hot"/>
+                        </svg>
+                        <span class="dg-k">01 · Primary sources</span>
+                        <ul class="dg-list">
+                          <li>Fire-marshal material listings</li>
+                          <li>Extension plant studies</li>
+                          <li>Adopted WUI code and R327</li>
+                        </ul>
+                        <span class="dg-m">Documents 1968–2026. No ratings of my own.</span>
+                      </div>
+                      <div class="dg-arrow">cited by</div>
+                      <div class="dg-node is-core">
+                        <span class="dg-k">02 · Directory record</span>
+                        <span class="dg-t">Every field links to its page</span>
+                        <dl class="dg-fields" aria-hidden="true">
+                          <div><dt>Name</dt><dd></dd><span class="dg-cite">1</span></div>
+                          <div><dt>Attribute</dt><dd style="width: 70%"></dd><span class="dg-cite">1</span></div>
+                          <div><dt>Attribute</dt><dd style="width: 85%"></dd><span class="dg-cite">2</span></div>
+                          <div><dt>Source</dt><dd style="width: 55%"></dd><span class="dg-cite">1 2</span></div>
+                        </dl>
+                        <span class="dg-m">3,801 plants · 395 materials · 192 guides</span>
+                      </div>
+                      <div class="dg-arrow">matched locally</div>
+                      <div class="dg-node is-boundary">
+                        <span class="dg-k is-hot">03 · Your browser</span>
+                        <span class="dg-t">What applies where you live</span>
+                        <div class="dg-zip" aria-hidden="true">97702 <span>· Bend, OR</span></div>
+                        <span class="dg-m">Code sections, listed materials and regional plants. Your ZIP never leaves your device.</span>
+                      </div>
+                      <div class="dg-arrow is-down">mirrored as JSON twins</div>
+                      <div class="dg-node is-quiet dg-mirrors">
+                        <span class="dg-k">Open data · CC BY 4.0</span>
+                        <ul class="dg-chips">
+                          <li>GitHub</li><li>Zenodo DOIs</li><li>Hugging Face</li><li>Kaggle</li><li>Wikidata</li>
+                        </ul>
+                      </div>
+                    </div>
                   </div>
 
                   <a class="stage-frame" data-stage-panel="live" href="https://fireapproved.com" aria-label="Open fireapproved.com" hidden>
@@ -739,9 +679,9 @@
                 </div>
                 <div class="project-head-right">
                   <span class="badge badge-public">Public</span>
-                  <button type="button" class="expand-btn" data-expand="bendemblem" aria-expanded="false" aria-controls="detail-bendemblem" aria-label="Expand The Bend Emblem showcase">
-                    <span class="expand-label">Inspect</span>
-                    <span class="expand-glyph" aria-hidden="true">⤢</span>
+                  <button type="button" class="expand-btn" data-expand="bendemblem" aria-expanded="false" aria-controls="detail-bendemblem" aria-label="Show details for The Bend Emblem">
+                    <span class="expand-label">Details</span>
+                    <span class="expand-glyph" aria-hidden="true">+</span>
                   </button>
                 </div>
               </div>
@@ -759,71 +699,47 @@
                     </div>
                   </div>
 
-                  <div class="stage-schematic" data-stage-panel="blueprint" role="img" aria-label="The Bend Emblem pipeline diagram showing 1912 Bend Bulletin archival scans and canonical vector geometry compiled into SVG, DXF, PDF, and an OpenSeadragon digital museum">
-                    <svg viewBox="0 0 840 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <defs>
-                        <pattern id="bend-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-                          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="1"/>
-                        </pattern>
-                      </defs>
-                      <rect width="840" height="340" fill="url(#bend-grid)"/>
-
-                      <!-- Left: Historical Source -->
-                      <rect x="30" y="38" width="204" height="264" rx="8" class="sch-box"/>
-                      <text x="48" y="66" class="sch-kicker">01 · ARCHIVAL RECORD</text>
-                      <rect x="48" y="86" width="168" height="44" rx="5" class="sch-pill"/>
-                      <text x="62" y="112" class="sch-label">Bend Bulletin · 1912</text>
-                      <rect x="48" y="142" width="168" height="44" rx="5" class="sch-pill"/>
-                      <text x="62" y="168" class="sch-label">1913 Emblem Club Book</text>
-                      <rect x="48" y="198" width="168" height="44" rx="5" class="sch-pill"/>
-                      <text x="62" y="224" class="sch-label">Historic Ephemera</text>
-                      <text x="48" y="274" class="sch-meta">“Until 100,000 population”</text>
-
-                      <!-- Connector 1 -->
-                      <path d="M 234 170 L 284 170" class="sch-wire"/>
-                      <polygon points="284,165 294,170 284,175" class="sch-arrow"/>
-
-                      <!-- Center: Geometric Vector Master -->
-                      <rect x="294" y="38" width="252" height="264" rx="8" class="sch-box sch-box-core"/>
-                      <text x="312" y="66" class="sch-kicker sch-accent">02 · VECTOR MASTER</text>
-                      <!-- Geometric circular emblem construction drawing -->
-                      <g transform="translate(420, 162)">
-                        <line x1="-88" y1="0" x2="88" y2="0" class="sch-draft" stroke-dasharray="3 3"/>
-                        <line x1="0" y1="-78" x2="0" y2="78" class="sch-draft" stroke-dasharray="3 3"/>
-                        <circle r="64" class="sch-emblem-ring"/>
-                        <circle r="54" class="sch-draft-accent" stroke-width="1.2" stroke-dasharray="4 3"/>
-                        <text x="0" y="12" text-anchor="middle" class="sch-emblem-word">BEND</text>
-                        <!-- Registration crosshairs -->
-                        <circle cx="-64" cy="0" r="2.5" class="sch-arrow"/>
-                        <circle cx="64" cy="0" r="2.5" class="sch-arrow"/>
-                        <circle cx="0" cy="-64" r="2.5" class="sch-arrow"/>
-                        <circle cx="0" cy="64" r="2.5" class="sch-arrow"/>
-                        <text x="50" y="-52" class="sch-micro">Ø 1.000</text>
-                      </g>
-                      <text x="312" y="266" class="sch-label">Single Canonical Geometry</text>
-                      <text x="312" y="284" class="sch-meta">Preflight-checked · clean paths</text>
-
-                      <!-- Connectors 2 -->
-                      <path d="M 546 112 L 594 94" class="sch-wire"/>
-                      <path d="M 546 170 L 594 170" class="sch-wire"/>
-                      <path d="M 546 228 L 594 246" class="sch-wire"/>
-                      <polygon points="592,89 602,92 595,99" class="sch-arrow"/>
-                      <polygon points="592,165 602,170 592,175" class="sch-arrow"/>
-                      <polygon points="595,241 602,248 592,251" class="sch-arrow"/>
-
-                      <!-- Right: Built Outputs -->
-                      <rect x="602" y="48" width="208" height="68" rx="7" class="sch-box"/>
-                      <text x="618" y="75" class="sch-label-bold">CNC &amp; Print Masters</text>
-                      <text x="618" y="95" class="sch-meta">SVG · DXF · PDF · PNG kit</text>
-
-                      <rect x="602" y="136" width="208" height="68" rx="7" class="sch-box"/>
-                      <text x="618" y="163" class="sch-label-bold">Deep-Zoom Museum</text>
-                      <text x="618" y="183" class="sch-meta">OpenSeadragon archival tiles</text>
-
-                      <rect x="602" y="224" width="208" height="68" rx="7" class="sch-box"/>
-                      <text x="618" y="251" class="sch-label-bold">Open Civic Release</text>
-                      <text x="618" y="271" class="sch-meta">GitHub mirror · free to use</text>
-                    </svg>
+                  <div class="stage-schematic" data-stage-panel="blueprint">
+                    <div class="dg dg-emblem" role="group" aria-label="How The Bend Emblem was rebuilt: the 1912 and 1913 archival record redrawn as one vector master, then built into print and CNC files, a deep-zoom museum and an open release">
+                      <ol class="dg-timeline">
+                        <li class="dg-k" aria-hidden="true">01 · Archival record</li>
+                        <li><span class="dg-yr">1912</span><span class="dg-t">Bend Bulletin</span><span class="dg-m">Full-page debut, July 3</span></li>
+                        <li><span class="dg-yr">1913</span><span class="dg-t">Emblem Club book</span><span class="dg-m">The original history, preserved</span></li>
+                        <li><span class="dg-yr">Later</span><span class="dg-t">Historic ephemera</span><span class="dg-m">Clippings scanned at full resolution</span></li>
+                      </ol>
+                      <div class="dg-arrow is-down">redrawn as one master</div>
+                      <div class="dg-row">
+                        <div class="dg-node is-core dg-seal">
+                          <svg class="dg-ill" viewBox="-80 -74 160 148" aria-hidden="true" style="max-width: 10.5rem">
+                            <line x1="-78" y1="0" x2="78" y2="0" class="il-faint" stroke-dasharray="3 3"/>
+                            <line x1="0" y1="-72" x2="0" y2="72" class="il-faint" stroke-dasharray="3 3"/>
+                            <circle r="60" class="il-surface il-ink"/>
+                            <circle r="50" class="il-hot" stroke-dasharray="4 3" stroke-width="1.2"/>
+                            <text x="0" y="11" text-anchor="middle" class="il-word">BEND</text>
+                            <circle cx="-60" cy="0" r="2.6" class="il-dot"/><circle cx="60" cy="0" r="2.6" class="il-dot"/>
+                            <circle cx="0" cy="-60" r="2.6" class="il-dot"/><circle cx="0" cy="60" r="2.6" class="il-dot"/>
+                          </svg>
+                          <span class="dg-k">02 · Vector master</span>
+                          <span class="dg-t">One canonical geometry</span>
+                          <span class="dg-m">Preflight-checked clean paths, the single source for every output</span>
+                        </div>
+                        <div class="dg-arrow">automated build</div>
+                        <div class="dg-outs">
+                          <div class="dg-node">
+                            <span class="dg-t">Print and CNC kit</span>
+                            <ul class="dg-chips"><li>SVG</li><li>DXF</li><li>PDF</li><li>PNG</li></ul>
+                          </div>
+                          <div class="dg-node">
+                            <span class="dg-t">Deep-zoom museum</span>
+                            <span class="dg-m">OpenSeadragon tiles of every clipping</span>
+                          </div>
+                          <div class="dg-node">
+                            <span class="dg-t">Open civic release</span>
+                            <span class="dg-m">GitHub repository, free for anyone to use</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
 
                   <a class="stage-frame" data-stage-panel="live" href="https://bendemblem.com" aria-label="Open bendemblem.com" hidden>
@@ -883,9 +799,9 @@
                 </div>
                 <div class="project-head-right">
                   <span class="badge">Private</span>
-                  <button type="button" class="expand-btn" data-expand="family" aria-expanded="false" aria-controls="detail-family" aria-label="Expand Family Tree showcase">
-                    <span class="expand-label">Inspect</span>
-                    <span class="expand-glyph" aria-hidden="true">⤢</span>
+                  <button type="button" class="expand-btn" data-expand="family" aria-expanded="false" aria-controls="detail-family" aria-label="Show details for Family Tree">
+                    <span class="expand-label">Details</span>
+                    <span class="expand-glyph" aria-hidden="true">+</span>
                   </button>
                 </div>
               </div>
@@ -896,84 +812,69 @@
                 <div class="showcase-stage">
                   <div class="browser-chrome">
                     <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="chrome-url">family.graysongraham.com · zero-knowledge archive</span>
+                    <span class="chrome-url">family.graysongraham.com · who can read what</span>
                     <span class="chrome-tag">System Blueprint</span>
                   </div>
-                  <div class="stage-schematic" role="img" aria-label="Family Tree architecture diagram showing plain-text genealogy records sealed with PBKDF2 and AES-256-GCM encryption into a client-side SVG fan wheel, branch QR codes, and printed heirloom books">
-                    <svg viewBox="0 0 840 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <defs>
-                        <pattern id="family-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-                          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="1"/>
-                        </pattern>
-                      </defs>
-                      <rect width="840" height="340" fill="url(#family-grid)"/>
-
-                      <!-- Left: Local Corpus & Crypto Seal -->
-                      <rect x="30" y="38" width="208" height="264" rx="8" class="sch-box"/>
-                      <text x="48" y="66" class="sch-kicker">01 · LOCAL BUILD (MAC)</text>
-                      <rect x="48" y="84" width="172" height="42" rx="5" class="sch-pill"/>
-                      <text x="62" y="109" class="sch-label">Cited Plain-Text Tree</text>
-                      <rect x="48" y="138" width="172" height="42" rx="5" class="sch-pill"/>
-                      <text x="62" y="163" class="sch-label">PBKDF2 · 1M Rounds</text>
-                      <rect x="48" y="192" width="172" height="42" rx="5" class="sch-pill"/>
-                      <text x="62" y="217" class="sch-label">AES-256-GCM + HMAC</text>
-                      <text x="48" y="264" class="sch-meta">Encrypted before upload</text>
-                      <text x="48" y="282" class="sch-meta">Automated leak check</text>
-
-                      <!-- Connector 1 -->
-                      <path d="M 238 170 L 286 170" class="sch-wire"/>
-                      <polygon points="286,165 296,170 286,175" class="sch-arrow"/>
-
-                      <!-- Center: Radial SVG Fan Wheel (Anonymous Geometry) -->
-                      <rect x="296" y="38" width="252" height="264" rx="8" class="sch-box sch-box-core"/>
-                      <text x="314" y="66" class="sch-kicker sch-accent">02 · CLIENT-SIDE WHEEL</text>
-                      <!-- Anonymous 4-generation radial fan arcs -->
-                      <g transform="translate(422, 212)">
-                        <!-- Outer ring (Gen 4) -->
-                        <path d="M -98 0 A 98 98 0 0 1 98 0" class="sch-draft" stroke-width="18" stroke-opacity="0.22"/>
-                        <!-- Highlighted branch wedge -->
-                        <path d="M 0 -98 A 98 98 0 0 1 69.3 -69.3" class="sch-draft-accent" stroke-width="18" stroke-opacity="0.32"/>
-                        <!-- Gen 3 -->
-                        <path d="M -74 0 A 74 74 0 0 1 74 0" class="sch-draft" stroke-width="16" stroke-opacity="0.32"/>
-                        <path d="M 0 -74 A 74 74 0 0 1 52.3 -52.3" class="sch-draft-accent" stroke-width="16" stroke-opacity="0.5"/>
-                        <!-- Gen 2 -->
-                        <path d="M -50 0 A 50 50 0 0 1 50 0" class="sch-draft" stroke-width="15" stroke-opacity="0.45"/>
-                        <path d="M 0 -50 A 50 50 0 0 1 35.4 -35.4" class="sch-draft-accent" stroke-width="15" stroke-opacity="0.72"/>
-                        <!-- Gen 1 hub -->
-                        <path d="M -24 0 A 24 24 0 0 1 24 0 Z" class="sch-iso-roof"/>
-                        <!-- Radial spokes -->
-                        <line x1="-108" y1="0" x2="108" y2="0" class="sch-draft"/>
-                        <line x1="0" y1="0" x2="0" y2="-108" class="sch-draft"/>
-                        <line x1="0" y1="0" x2="-76" y2="-76" class="sch-draft"/>
-                        <line x1="0" y1="0" x2="76" y2="-76" class="sch-draft"/>
-                        <line x1="0" y1="0" x2="-41" y2="-99" class="sch-draft" stroke-opacity="0.45"/>
-                        <line x1="0" y1="0" x2="41" y2="-99" class="sch-draft" stroke-opacity="0.45"/>
-                        <line x1="0" y1="0" x2="-99" y2="-41" class="sch-draft" stroke-opacity="0.45"/>
-                        <line x1="0" y1="0" x2="99" y2="-41" class="sch-draft" stroke-opacity="0.45"/>
-                      </g>
-                      <text x="314" y="254" class="sch-label">WebCrypto In-Browser Decrypt</text>
-                      <text x="314" y="274" class="sch-meta">Spring physics · record viewer</text>
-                      <text x="314" y="290" class="sch-meta">Static Cloudflare Pages edge</text>
-
-                      <!-- Connectors 2 -->
-                      <path d="M 548 128 L 594 106" class="sch-wire"/>
-                      <path d="M 548 212 L 594 234" class="sch-wire"/>
-                      <polygon points="592,101 602,104 595,111" class="sch-arrow"/>
-                      <polygon points="595,229 602,236 592,239" class="sch-arrow"/>
-
-                      <!-- Right: Access & Print -->
-                      <rect x="602" y="54" width="208" height="102" rx="7" class="sch-box"/>
-                      <text x="618" y="84" class="sch-label-bold">Branch QR Unlock</text>
-                      <text x="618" y="106" class="sch-meta">#k=… stays in browser</text>
-                      <text x="618" y="124" class="sch-meta">Never sent to server</text>
-                      <text x="618" y="142" class="sch-meta">Scoped per family line</text>
-
-                      <rect x="602" y="182" width="208" height="102" rx="7" class="sch-box"/>
-                      <text x="618" y="212" class="sch-label-bold">Heirloom Print Books</text>
-                      <text x="618" y="234" class="sch-meta">Typeset signature spreads</text>
-                      <text x="618" y="252" class="sch-meta">Matching wall posters</text>
-                      <text x="618" y="270" class="sch-meta">Back-cover QR key</text>
-                    </svg>
+                  <div class="stage-schematic">
+                    <div class="dg dg-family" role="group" aria-label="Where Family Tree data is readable: plaintext only on my Mac and in your browser, ciphertext only on the host, with the printed book's QR key going straight to your browser">
+                      <div class="dg-zones dg-grid">
+                        <div class="dg-zone">
+                          <span class="dg-zone-h">My Mac · plaintext</span>
+                          <div class="dg-node">
+                            <span class="dg-t">Cited plain-text tree</span>
+                            <span class="dg-m">Git-versioned records and scans</span>
+                          </div>
+                          <div class="dg-arrow">sealed before upload</div>
+                          <div class="dg-node is-core">
+                            <span class="dg-t">PBKDF2 + AES-256-GCM</span>
+                            <span class="dg-m">1M rounds, HMAC-obfuscated paths, automated leak check</span>
+                          </div>
+                        </div>
+                        <div class="dg-arrow">ciphertext only</div>
+                        <div class="dg-zone">
+                          <span class="dg-zone-h">Static host · sealed</span>
+                          <div class="dg-node">
+                            <span class="dg-t">Encrypted files</span>
+                            <span class="dg-m">Cloudflare Pages edge. No server code, nothing readable.</span>
+                          </div>
+                        </div>
+                        <div class="dg-arrow">fetched</div>
+                        <div class="dg-zone is-you">
+                          <span class="dg-zone-h">Your browser · readable</span>
+                          <div class="dg-node">
+                            <span class="dg-t">WebCrypto decrypt</span>
+                            <span class="dg-m">Plaintext exists only on this device</span>
+                          </div>
+                          <div class="dg-node">
+                            <svg class="dg-ill" viewBox="-104 -104 208 108" aria-hidden="true" style="max-width: 9rem; margin-bottom: 0.45rem">
+                              <path d="M -96 0 A 96 96 0 0 1 96 0" class="il-faint" style="stroke-width: 16px; stroke-opacity: 0.25"/>
+                              <path d="M -72 0 A 72 72 0 0 1 72 0" class="il-faint" style="stroke-width: 16px; stroke-opacity: 0.35"/>
+                              <path d="M -48 0 A 48 48 0 0 1 48 0" class="il-faint" style="stroke-width: 16px; stroke-opacity: 0.5"/>
+                              <path d="M 0 -96 A 96 96 0 0 1 67.9 -67.9" class="il-hot" style="stroke-width: 16px; stroke-opacity: 0.45; stroke-linecap: butt"/>
+                              <path d="M 0 -72 A 72 72 0 0 1 50.9 -50.9" class="il-hot" style="stroke-width: 16px; stroke-opacity: 0.6; stroke-linecap: butt"/>
+                              <path d="M 0 -48 A 48 48 0 0 1 33.9 -33.9" class="il-hot" style="stroke-width: 16px; stroke-opacity: 0.8; stroke-linecap: butt"/>
+                              <path d="M -24 0 A 24 24 0 0 1 24 0 Z" class="il-fill-hot il-hot"/>
+                              <path d="M -104 0 H 104 M 0 0 V -104 M 0 0 L -73.5 -73.5 M 0 0 L 73.5 -73.5" class="il-faint"/>
+                            </svg>
+                            <span class="dg-t">Fan wheel and records</span>
+                            <span class="dg-m">Spring-physics wheel, search, record lightbox</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="dg-bookrow dg-grid">
+                        <div class="dg-node">
+                          <span class="dg-k">Also from the Mac</span>
+                          <span class="dg-t">Printed heirloom book</span>
+                          <span class="dg-m">Typeset spreads and wall posters, with a QR code on the back cover for each family line</span>
+                        </div>
+                        <div class="dg-arrow is-key">scan: the key rides in the URL fragment and is never sent to the host</div>
+                        <div class="dg-node is-boundary">
+                          <span class="dg-k is-hot">Your browser</span>
+                          <span class="dg-t">Opens that branch</span>
+                          <span class="dg-m">Unlocked by the key in the link</span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
@@ -1025,10 +926,10 @@
           <div class="section-bar">
             <h2 id="current-heading"><span class="sec-idx">02</span> Current Roles &amp; Governance</h2>
             <div class="filter-group" role="group" aria-label="Filter timeline by category">
-              <button type="button" class="pill is-active" data-role-filter="all">All <span class="pill-n">17</span></button>
-              <button type="button" class="pill" data-role-filter="real-estate">Real Estate <span class="pill-n">6</span></button>
-              <button type="button" class="pill" data-role-filter="boards">Boards <span class="pill-n">3</span></button>
-              <button type="button" class="pill" data-role-filter="hoa-arc">HOA &amp; ARC <span class="pill-n">8</span></button>
+              <button type="button" class="pill is-active" data-role-filter="all">All</button>
+              <button type="button" class="pill" data-role-filter="real-estate">Real Estate</button>
+              <button type="button" class="pill" data-role-filter="boards">Boards</button>
+              <button type="button" class="pill" data-role-filter="hoa-arc">HOA &amp; ARC</button>
             </div>
           </div>
 
@@ -1036,7 +937,7 @@
           <div class="span-card" aria-label="Career tenure overview from 2012 to 2027">
             <div class="span-header">
               <span class="span-title">Tenure Map · 2012–2027</span>
-              <span class="span-hint">Click any track to jump</span>
+              <span class="span-hint">Select a row to jump to it</span>
             </div>
             <div class="span-grid" role="list">
               <button type="button" class="span-row" data-jump="role-ffah" data-category="boards">
@@ -1395,7 +1296,7 @@
               <a rel="me" href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/INDIVIDUAL/2273623">NMLS 2273623</a>
             </p>
           </div>
-          <p class="footer-note">Zero frameworks, zero trackers. Press <kbd class="kbd kbd-inline">⌘K</kbd> anytime to search, expand projects, or switch themes.</p>
+          <p class="footer-note">Built by hand. No frameworks, no trackers.</p>
         </footer>
       </div>
     </main>
@@ -1405,21 +1306,14 @@
   <div class="palette-backdrop" id="palette" hidden>
     <div class="palette" role="dialog" aria-modal="true" aria-labelledby="palette-title">
       <div class="palette-top">
-        <span class="palette-prompt mono" aria-hidden="true">&gt;</span>
-        <input type="text" id="palette-input" class="palette-input" placeholder="Search projects, roles, links, or commands…" autocomplete="off" spellcheck="false" aria-label="Search projects, roles, links, or commands">
+        <svg class="search-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M 10.5 10.5 L 14 14"/></svg>
+        <input type="text" id="palette-input" class="palette-input" placeholder="Search projects and roles" autocomplete="off" spellcheck="false" aria-label="Search projects and roles">
         <kbd class="kbd">ESC</kbd>
       </div>
-      <div id="palette-title" class="sr-only">Quick jump command palette</div>
+      <div id="palette-title" class="sr-only">Search</div>
       <ul class="palette-list" id="palette-list" role="listbox"></ul>
-      <div class="palette-foot">
-        <span><kbd class="kbd kbd-sm">↑</kbd> <kbd class="kbd kbd-sm">↓</kbd> navigate</span>
-        <span><kbd class="kbd kbd-sm">↵</kbd> open</span>
-        <span><kbd class="kbd kbd-sm">ESC</kbd> close</span>
-      </div>
     </div>
   </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="app.js" defer></script>
 </body>

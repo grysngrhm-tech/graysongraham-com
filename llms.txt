@@ -6,7 +6,7 @@
 - [TD3](https://td3.tennantdevelopments.com): Lender-side construction-loan platform ([public documentation](https://github.com/grysngrhm-tech/TD3-docs)).
 - [3D Plan Set](https://plans.tennantdevelopments.com): Interactive 3D construction plan viewer built from vector blueprint PDFs.
 - [NTAI](https://github.com/grysngrhm-tech/NTAI-Plugins): Cited curriculum assistant and AI app plugins for the Nutritional Therapy Association.
-- [FireApproved](https://fireapproved.com): Wildfire home-hardening evidence directory ([open data](https://github.com/grysngrhm-tech/fireapproved-data)).
+- [FireApproved](https://fireapproved.com): Wildfire home-hardening citation directory and compliance toolkit across 3,848 plants, 697 building materials, and 171 jurisdictions, built to reduce compliance friction rather than add bureaucracy ([open data](https://github.com/grysngrhm-tech/fireapproved-data)).
 - [The Bend Emblem](https://bendemblem.com): Digital archive and open-source vector kit for Bend's historic civic emblem ([vector files](https://github.com/grysngrhm-tech/bend-emblem)).
 - [Family Tree](https://family.graysongraham.com): Encrypted interactive genealogy wheel.
 - [LZYRVR — Lazy River Glamp-House](https://lzyrvr.com): Custom biophilic A-frame retreat near Sunriver, Oregon ([Western Home Journal feature](https://westernhomejournal.com/bend-oregon/lazy-river-glamp-house-bd-spring-25/)).
